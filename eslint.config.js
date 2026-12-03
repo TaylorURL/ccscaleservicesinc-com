@@ -26,6 +26,14 @@ export default defineConfig([
     },
   },
   {
+    // A Context file holds the context, its reader hook and its provider together;
+    // editing one reloads the page in dev instead of hot-swapping.
+    files: ['src/context/**/*.jsx'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
+  {
     files: ['scripts/**/*.mjs'],
     languageOptions: {
       globals: globals.node,

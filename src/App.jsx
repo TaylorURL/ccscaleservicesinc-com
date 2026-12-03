@@ -4,7 +4,7 @@ import ClickSpark from './components/app/ClickSpark';
 import Layout from './components/layout/Layout';
 import RouteFallback from './components/app/RouteFallback';
 import ScrollToTop from './components/app/ScrollToTop';
-import { QuoteProviderContext } from './context/quotes/QuoteProviderContext';
+import { QuoteProvider } from './context/quotes/QuoteContext';
 import HomeView from './views/home/HomeView';
 import { withBuildRefresh } from './services/routes/ChunkRecoveryService';
 
@@ -41,7 +41,7 @@ export default function App() {
   }, []);
 
   return (
-    <QuoteProviderContext>
+    <QuoteProvider>
       <ScrollToTop />
       <ClickSpark />
       <Layout>
@@ -65,6 +65,6 @@ export default function App() {
           </RouteEntrance>
         </Suspense>
       </Layout>
-    </QuoteProviderContext>
+    </QuoteProvider>
   );
 }
