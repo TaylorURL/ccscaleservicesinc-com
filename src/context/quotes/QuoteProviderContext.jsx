@@ -18,7 +18,7 @@ function readStoredItems() {
   }
 }
 
-export function QuoteProvider({ children }) {
+export function QuoteProviderContext({ children }) {
   const [items, setItems] = useState(readStoredItems);
 
   useEffect(() => {
