@@ -24,15 +24,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const { company, addressLine } = await import(
-  pathToFileURL(resolve(root, 'src/content/company.js'))
+  pathToFileURL(resolve(root, 'src/constants/company/CompanyConstants.js'))
 );
 const { partCategories } = await import(
-  pathToFileURL(resolve(root, 'src/content/part-categories.js'))
+  pathToFileURL(resolve(root, 'src/constants/parts/PartCategoryConstants.js'))
 );
-const { parts } = await import(pathToFileURL(resolve(root, 'src/content/parts.js')));
-const { services } = await import(pathToFileURL(resolve(root, 'src/content/services.js')));
+const { parts } = await import(pathToFileURL(resolve(root, 'src/constants/parts/PartConstants.js')));
+const { services } = await import(pathToFileURL(resolve(root, 'src/constants/services/ServiceConstants.js')));
 const { localBusinessSchema } = await import(
-  pathToFileURL(resolve(root, 'src/lib/structured-data.js'))
+  pathToFileURL(resolve(root, 'src/utils/seo/StructuredDataUtility.js'))
 );
 
 /**

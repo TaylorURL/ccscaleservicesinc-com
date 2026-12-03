@@ -1,16 +1,21 @@
 import { useState } from 'react';
 import { Check, Copy, Mail, MapPin, Phone } from 'lucide-react';
-import ContactFields from '../components/forms/ContactFields';
-import FormErrorSummary from '../components/forms/FormErrorSummary';
-import FormField from '../components/forms/FormField';
-import PageHeader from '../components/sections/PageHeader';
-import { addressLine, company, hasAddress, phoneHref } from '../content/company';
-import { services } from '../content/services';
-import { focusField, useContactForm } from '../lib/contact-form';
-import { buildServiceRequest, useSentRequest } from '../lib/request-email';
-import { useSeo } from '../lib/seo';
-import { localBusinessSchema } from '../lib/structured-data';
-import { iconSize } from '../lib/icon-size';
+import ContactFields from '../../components/forms/ContactFields';
+import FormErrorSummary from '../../components/forms/FormErrorSummary';
+import FormField from '../../components/forms/FormField';
+import PageHeader from '../../components/sections/PageHeader';
+import {
+  addressLine,
+  company,
+  hasAddress,
+  phoneHref,
+} from '../../constants/company/CompanyConstants';
+import { services } from '../../constants/services/ServiceConstants';
+import { focusField, useContactForm } from '../../hooks/forms/useContactForm';
+import { buildServiceRequest, useSentRequest } from '../../utils/quotes/RequestEmailUtility';
+import { useSEO } from '../../hooks/seo/useSEO';
+import { localBusinessSchema } from '../../utils/seo/StructuredDataUtility';
+import { iconSize } from '../../utils/icons/IconSizeUtility';
 
 export const metadata = {
   title: 'Contact Us for Scale Service or a Parts Quote',
@@ -20,14 +25,14 @@ export const metadata = {
   openGraph: { type: 'website' },
 };
 
-export default function Contact() {
+export default function ContactView() {
   const { contact, errors, change, blur, validate } = useContactForm();
   const [service, setService] = useState('');
   const [message, setMessage] = useState('');
   const [messageError, setMessageError] = useState('');
   const { sent, copied, send, copyRequest } = useSentRequest();
 
-  useSeo(metadata, localBusinessSchema());
+  useSEO(metadata, localBusinessSchema());
 
   function checkMessage(value) {
     return value.trim()

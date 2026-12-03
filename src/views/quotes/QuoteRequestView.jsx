@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Copy, Mail, PackageSearch, Trash2, Undo2 } from 'lucide-react';
-import ContactFields from '../components/forms/ContactFields';
-import FormErrorSummary from '../components/forms/FormErrorSummary';
-import FormField from '../components/forms/FormField';
-import PageHeader from '../components/sections/PageHeader';
-import { company } from '../content/company';
-import { focusField, useContactForm } from '../lib/contact-form';
-import { useQuote } from '../lib/quote-context';
-import { buildQuoteRequest, useSentRequest } from '../lib/request-email';
-import { useSeo } from '../lib/seo';
-import { iconSize } from '../lib/icon-size';
+import ContactFields from '../../components/forms/ContactFields';
+import FormErrorSummary from '../../components/forms/FormErrorSummary';
+import FormField from '../../components/forms/FormField';
+import PageHeader from '../../components/sections/PageHeader';
+import { company } from '../../constants/company/CompanyConstants';
+import { focusField, useContactForm } from '../../hooks/forms/useContactForm';
+import { useQuote } from '../../context/quotes/QuoteContext';
+import { buildQuoteRequest, useSentRequest } from '../../utils/quotes/RequestEmailUtility';
+import { useSEO } from '../../hooks/seo/useSEO';
+import { iconSize } from '../../utils/icons/IconSizeUtility';
 
 export const metadata = {
   title: 'Request a Parts Quote for Your Scale',
@@ -20,14 +20,14 @@ export const metadata = {
   openGraph: { type: 'website' },
 };
 
-export default function QuoteRequest() {
+export default function QuoteRequestView() {
   const { items, updateItem, removeItem, clear, restore } = useQuote();
   const [cleared, setCleared] = useState(null);
   const { contact, errors, change, blur, validate } = useContactForm();
   const [notes, setNotes] = useState('');
   const { sent, copied, send, copyRequest } = useSentRequest();
 
-  useSeo(metadata);
+  useSEO(metadata);
 
   function handleSubmit(event) {
     event.preventDefault();

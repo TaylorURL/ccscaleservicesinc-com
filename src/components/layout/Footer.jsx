@@ -13,10 +13,15 @@
 import { Link } from 'react-router-dom';
 import { Facebook, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
-import { addressLine, company, hasAddress, phoneHref } from '../../content/company';
+import {
+  addressLine,
+  company,
+  hasAddress,
+  phoneHref,
+} from '../../constants/company/CompanyConstants';
 import Wordmark from './Wordmark';
-import { iconSize } from '../../lib/icon-size';
-import { currentYear } from '../../lib/local-time';
+import { iconSize } from '../../utils/icons/IconSizeUtility';
+import { currentYear } from '../../utils/dates/LocalTimeUtility';
 
 const socialLinks = [
   { key: 'facebook', label: 'Facebook', Icon: Facebook },

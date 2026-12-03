@@ -1,4 +1,4 @@
-import { company } from '../../content/company';
+import { company } from '../../constants/company/CompanyConstants';
 
 /**
  * The company mark next to the name. The shield is vector on a transparent

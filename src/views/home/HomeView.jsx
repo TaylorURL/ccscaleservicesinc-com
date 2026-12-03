@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown } from 'lucide-react';
-import CallToAction from '../components/sections/CallToAction';
-import { company } from '../content/company';
-import { faqs } from '../content/faq';
-import { partCategories } from '../content/part-categories';
-import { services } from '../content/services';
-import { useSeo } from '../lib/seo';
-import { faqSchema, localBusinessSchema } from '../lib/structured-data';
-import { iconSize } from '../lib/icon-size';
+import CallToAction from '../../components/sections/CallToAction';
+import { company } from '../../constants/company/CompanyConstants';
+import { faqs } from '../../constants/company/FAQConstants';
+import { partCategories } from '../../constants/parts/PartCategoryConstants';
+import { services } from '../../constants/services/ServiceConstants';
+import { useSEO } from '../../hooks/seo/useSEO';
+import { faqSchema, localBusinessSchema } from '../../utils/seo/StructuredDataUtility';
+import { iconSize } from '../../utils/icons/IconSizeUtility';
 
 export const metadata = {
   title: 'Scale Calibration, Repair, and Parts in Huffman, Texas',
@@ -27,8 +27,8 @@ export const metadata = {
 const serviceSpan = (index) =>
   services.length % 3 === 2 && index >= services.length - 2 ? 'lg:col-span-3' : 'lg:col-span-2';
 
-export default function Home() {
-  useSeo(metadata, [localBusinessSchema(), faqSchema(faqs)]);
+export default function HomeView() {
+  useSEO(metadata, [localBusinessSchema(), faqSchema(faqs)]);
 
   return (
     <>

@@ -1,6 +1,6 @@
-import PageHeader from '../components/sections/PageHeader';
-import { company, phoneHref } from '../content/company';
-import { useSeo } from '../lib/seo';
+import PageHeader from '../../components/sections/PageHeader';
+import { company, phoneHref } from '../../constants/company/CompanyConstants';
+import { useSEO } from '../../hooks/seo/useSEO';
 
 /**
  * The terms describe this website, not the service agreement behind a job. The
@@ -58,8 +58,8 @@ const DESKS = [
   },
 ];
 
-export default function Terms() {
-  useSeo(metadata);
+export default function TermsView() {
+  useSEO(metadata);
 
   return (
     <>

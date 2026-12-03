@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
-import { company } from '../content/company';
+import { company } from '../../constants/company/CompanyConstants';
 
 /**
  * The site renders on the client, so every tag a crawler or a link preview reads
- * has to be written into the document as each route mounts. `useSeo` owns that
+ * has to be written into the document as each route mounts. `useSEO` owns that
  * for all six of them: title, description, canonical, robots, Open Graph, and
  * structured data. A page that sets three of the six is the failure that is
  * hard to notice.
@@ -91,7 +91,7 @@ export function fitDescription(lead, ...tails) {
  * @param {object} [metadata.openGraph] Open Graph fields; `type` defaults to website.
  * @param {object|object[]} [jsonLd] Structured data for the page.
  */
-export function useSeo(metadata, jsonLd) {
+export function useSEO(metadata, jsonLd) {
   const { title, description, canonical, robots, openGraph } = metadata;
   const ogType = (openGraph && openGraph.type) || 'website';
 

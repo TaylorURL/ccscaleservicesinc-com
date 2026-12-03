@@ -1,6 +1,6 @@
 // The extension is spelled out so this module loads in plain Node, where the
 // crawl-file generator imports it, as well as through the bundler.
-import { company, hasAddress } from '../content/company.js';
+import { company, hasAddress } from '../../constants/company/CompanyConstants.js';
 
 /**
  * Structured data is how a service business shows up as a business instead of

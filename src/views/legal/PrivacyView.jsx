@@ -11,9 +11,9 @@
  * order. It leads, and the prose under it is where a reader goes for the one
  * row they came about.
  */
-import PageHeader from '../components/sections/PageHeader';
-import { company } from '../content/company';
-import { useSeo } from '../lib/seo';
+import PageHeader from '../../components/sections/PageHeader';
+import { company } from '../../constants/company/CompanyConstants';
+import { useSEO } from '../../hooks/seo/useSEO';
 
 export const metadata = {
   title: 'Privacy: How This Site Handles Your Information',
@@ -57,8 +57,8 @@ const FLOWS = [
   },
 ];
 
-export default function Privacy() {
-  useSeo(metadata);
+export default function PrivacyView() {
+  useSEO(metadata);
 
   return (
     <>

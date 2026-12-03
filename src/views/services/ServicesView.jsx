@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
-import CallToAction from '../components/sections/CallToAction';
-import PageHeader from '../components/sections/PageHeader';
-import { services } from '../content/services';
-import { useSeo } from '../lib/seo';
-import { serviceSchema } from '../lib/structured-data';
-import { iconSize } from '../lib/icon-size';
+import CallToAction from '../../components/sections/CallToAction';
+import PageHeader from '../../components/sections/PageHeader';
+import { services } from '../../constants/services/ServiceConstants';
+import { useSEO } from '../../hooks/seo/useSEO';
+import { serviceSchema } from '../../utils/seo/StructuredDataUtility';
+import { iconSize } from '../../utils/icons/IconSizeUtility';
 
 export const metadata = {
   title: 'Scale Services: Calibration, Repair, and Maintenance',
@@ -15,8 +15,8 @@ export const metadata = {
   openGraph: { type: 'website' },
 };
 
-export default function Services() {
-  useSeo(metadata, services.map(serviceSchema));
+export default function ServicesView() {
+  useSEO(metadata, services.map(serviceSchema));
 
   return (
     <>

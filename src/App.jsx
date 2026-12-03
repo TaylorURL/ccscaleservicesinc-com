@@ -4,9 +4,9 @@ import ClickSpark from './components/app/ClickSpark';
 import Layout from './components/layout/Layout';
 import RouteFallback from './components/app/RouteFallback';
 import ScrollToTop from './components/app/ScrollToTop';
-import { QuoteProvider } from './components/app/QuoteProvider';
-import Home from './pages/Home';
-import { withBuildRefresh } from './lib/chunk-recovery';
+import { QuoteProvider } from './context/quotes/QuoteProvider';
+import HomeView from './views/home/HomeView';
+import { withBuildRefresh } from './services/routes/ChunkRecoveryService';
 
 /**
  * Every route but the home page is its own chunk. Imported statically, the
@@ -25,14 +25,14 @@ import { withBuildRefresh } from './lib/chunk-recovery';
  * previous build asks for a chunk filename the host has replaced, reloads onto
  * the current document, and lands on the page rather than on an error screen.
  */
-const Services = lazy(withBuildRefresh(() => import('./pages/Services')));
-const Parts = lazy(withBuildRefresh(() => import('./pages/Parts')));
-const PartDetail = lazy(withBuildRefresh(() => import('./pages/PartDetail')));
-const QuoteRequest = lazy(withBuildRefresh(() => import('./pages/QuoteRequest')));
-const About = lazy(withBuildRefresh(() => import('./pages/About')));
-const Contact = lazy(withBuildRefresh(() => import('./pages/Contact')));
-const Privacy = lazy(withBuildRefresh(() => import('./pages/Privacy')));
-const Terms = lazy(withBuildRefresh(() => import('./pages/Terms')));
+const ServicesView = lazy(withBuildRefresh(() => import('./views/services/ServicesView')));
+const PartsView = lazy(withBuildRefresh(() => import('./views/parts/PartsView')));
+const PartDetailView = lazy(withBuildRefresh(() => import('./views/parts/PartDetailView')));
+const QuoteRequestView = lazy(withBuildRefresh(() => import('./views/quotes/QuoteRequestView')));
+const AboutView = lazy(withBuildRefresh(() => import('./views/company/AboutView')));
+const ContactView = lazy(withBuildRefresh(() => import('./views/company/ContactView')));
+const PrivacyView = lazy(withBuildRefresh(() => import('./views/legal/PrivacyView')));
+const TermsView = lazy(withBuildRefresh(() => import('./views/legal/TermsView')));
 const NotFound = lazy(withBuildRefresh(() => import('./pages/NotFound')));
 
 /**
@@ -82,15 +82,15 @@ export default function App() {
               frames, and the placeholder itself keeps its own entrance. */}
           <RouteEntrance key={pathname}>
             <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/services" element={<Services />} />
-              <Route path="/parts" element={<Parts />} />
-              <Route path="/parts/:slug" element={<PartDetail />} />
-              <Route path="/quote" element={<QuoteRequest />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/privacy" element={<Privacy />} />
-              <Route path="/terms" element={<Terms />} />
+              <Route path="/" element={<HomeView />} />
+              <Route path="/services" element={<ServicesView />} />
+              <Route path="/parts" element={<PartsView />} />
+              <Route path="/parts/:slug" element={<PartDetailView />} />
+              <Route path="/quote" element={<QuoteRequestView />} />
+              <Route path="/about" element={<AboutView />} />
+              <Route path="/contact" element={<ContactView />} />
+              <Route path="/privacy" element={<PrivacyView />} />
+              <Route path="/terms" element={<TermsView />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </RouteEntrance>

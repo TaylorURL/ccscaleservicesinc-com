@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useSeo } from '../lib/seo';
+import { useSEO } from '../hooks/seo/useSEO';
 
 /**
  * The host serves this route with a 200, because a single-page app answers
@@ -17,7 +17,7 @@ export const metadata = {
 };
 
 export default function NotFound() {
-  useSeo(metadata);
+  useSEO(metadata);
 
   return (
     <div className="container-page flex min-h-[60dvh] flex-col items-center justify-center gap-8 py-20 text-center">

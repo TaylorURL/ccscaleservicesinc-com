@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Check, ChevronRight, Plus } from 'lucide-react';
-import CallToAction from '../components/sections/CallToAction';
-import FormField from '../components/forms/FormField';
-import PartCard from '../components/sections/PartCard';
-import NotFound from './NotFound';
-import { company } from '../content/company';
-import { categoryBySlug } from '../content/part-categories';
-import { partBySlug, parts } from '../content/parts';
-import { useQuote } from '../lib/quote-context';
-import { fitDescription, useSeo } from '../lib/seo';
-import { breadcrumbSchema, partSchema } from '../lib/structured-data';
-import { iconSize } from '../lib/icon-size';
+import CallToAction from '../../components/sections/CallToAction';
+import FormField from '../../components/forms/FormField';
+import PartCard from '../../components/sections/PartCard';
+import NotFound from '../../pages/NotFound';
+import { company } from '../../constants/company/CompanyConstants';
+import { categoryBySlug } from '../../constants/parts/PartCategoryConstants';
+import { partBySlug, parts } from '../../constants/parts/PartConstants';
+import { useQuote } from '../../context/quotes/QuoteContext';
+import { fitDescription, useSEO } from '../../hooks/seo/useSEO';
+import { breadcrumbSchema, partSchema } from '../../utils/seo/StructuredDataUtility';
+import { iconSize } from '../../utils/icons/IconSizeUtility';
 
 /** Head metadata for one part page, built from the catalog entry it renders. */
 export const metadata = (part) => ({
@@ -25,7 +25,7 @@ export const metadata = (part) => ({
   openGraph: { type: 'website' },
 });
 
-export default function PartDetail() {
+export default function PartDetailView() {
   const { slug } = useParams();
   const part = partBySlug[slug];
 
@@ -66,7 +66,7 @@ function PartPage({ part }) {
     { name: part.name, path: `/parts/${part.slug}` },
   ];
 
-  useSeo(metadata(part), [partSchema(part), breadcrumbSchema(trail)]);
+  useSEO(metadata(part), [partSchema(part), breadcrumbSchema(trail)]);
 
   return (
     <>

@@ -313,7 +313,7 @@
          * replaced, and the browser fails the preload link before the import
          * rejects. That first failure arrives here with nothing attached to say
          * the page is about to reload and fix itself, so asset failures wait
-         * instead of reporting at once. src/lib/chunk-recovery.js fires the
+         * instead of reporting at once. src/services/routes/ChunkRecoveryService.js fires the
          * refresh event on its way out, which drops them; anything still held
          * when the wait elapses was a real failure and goes.
          */
@@ -500,7 +500,7 @@
     <!-- Keeps a visitor whose entry bundle never arrived from being left on a
          page that cannot become the site.
 
-         src/lib/chunk-recovery.js already answers for a route chunk that goes
+         src/services/routes/ChunkRecoveryService.js already answers for a route chunk that goes
          missing, and it cannot answer for this: it is compiled into the entry
          bundle, so the one failure it could never cover is the bundle itself
          not arriving. That recovery has to be in the document or nowhere, which
@@ -799,7 +799,7 @@
          headline, and contact block the app renders, in the site's own classes.
          React clears the container before its first paint, so this is what the
          page is until the bundle lands and what it is to anything that never
-         runs one. Every claim in it comes from src/content/company.js and has
+         runs one. Every claim in it comes from src/constants/company/CompanyConstants.js and has
          to move with it. -->
     <div id="root">
       <div class="flex min-h-dvh flex-col pb-[var(--rail-height)]">

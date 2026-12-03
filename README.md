@@ -8,7 +8,7 @@ Website for a scale calibration, repair and parts shop in Huffman, Texas.
 
 There's no backend. Customers build a parts list like a cart, and when they send it the browser writes the email for them. Nothing about the customer gets stored anywhere.
 
-The list lives in `QuoteProvider` and is mirrored to `localStorage`, so closing the tab doesn't lose it. The storage calls are wrapped because they throw when someone has site data blocked. `src/lib/request-email.js` turns the list into plain text and a `mailto:` link, and the text is shown on screen too, since a `mailto:` does nothing on a machine with no mail client.
+The list lives in `QuoteProvider` and is mirrored to `localStorage`, so closing the tab doesn't lose it. The storage calls are wrapped because they throw when someone has site data blocked. `src/utils/quotes/RequestEmailUtility.js` turns the list into plain text and a `mailto:` link, and the text is shown on screen too, since a `mailto:` does nothing on a machine with no mail client.
 
 Company details, services, parts and the FAQ are modules in `src/content/`. The pages read them, and so does `scripts/generate-crawl-files.mjs`, which writes the sitemap, `robots.txt`, `llms.txt`, the LocalBusiness JSON-LD and the shell's nav before every build. I don't keep any of that by hand.
 
@@ -16,7 +16,7 @@ Company details, services, parts and the FAQ are modules in `src/content/`. The 
 
 `index.html` already has the home page's first screen in it, and every path rewrites to it. React mounts over that markup. After the build, `scripts/first-screen.mjs` inlines the whole stylesheet with Beasties. That's about 45 kB of CSS on the one request the page needs anyway, and it buys no blocking stylesheet and no layout shift when React takes over.
 
-A tab left open across a deploy will ask for chunks that are gone. `src/lib/chunk-recovery.js` reloads once per tab, and an inline script covers the entry bundle itself not arriving.
+A tab left open across a deploy will ask for chunks that are gone. `src/services/routes/ChunkRecoveryService.js` reloads once per tab, and an inline script covers the entry bundle itself not arriving.
 
 ## Running it
 

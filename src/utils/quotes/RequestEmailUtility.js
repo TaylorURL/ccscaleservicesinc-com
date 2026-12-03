@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { company } from '../content/company';
+import { company } from '../../constants/company/CompanyConstants';
 
 /**
  * Quote and service requests leave as email rather than through a backend, so

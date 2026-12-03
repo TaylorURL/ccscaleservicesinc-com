@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PackageSearch, Search } from 'lucide-react';
-import CallToAction from '../components/sections/CallToAction';
-import PageHeader from '../components/sections/PageHeader';
-import PartCard from '../components/sections/PartCard';
-import { company } from '../content/company';
-import { categoryBySlug, partCategories } from '../content/part-categories';
-import { searchParts } from '../content/parts';
-import { fitDescription, useSeo } from '../lib/seo';
-import { iconSize } from '../lib/icon-size';
+import CallToAction from '../../components/sections/CallToAction';
+import PageHeader from '../../components/sections/PageHeader';
+import PartCard from '../../components/sections/PartCard';
+import { company } from '../../constants/company/CompanyConstants';
+import { categoryBySlug, partCategories } from '../../constants/parts/PartCategoryConstants';
+import { searchParts } from '../../constants/parts/PartConstants';
+import { fitDescription, useSEO } from '../../hooks/seo/useSEO';
+import { iconSize } from '../../utils/icons/IconSizeUtility';
 
 /**
  * The catalog filters by query string, so the head follows the category in
@@ -29,13 +29,13 @@ export const metadata = (category) => ({
   openGraph: { type: 'website' },
 });
 
-export default function Parts() {
+export default function PartsView() {
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState('');
   const activeCategory = params.get('category');
   const category = activeCategory ? categoryBySlug[activeCategory] : null;
 
-  useSeo(metadata(category));
+  useSEO(metadata(category));
 
   const results = useMemo(() => {
     const matches = searchParts(query);
