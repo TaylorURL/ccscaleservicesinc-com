@@ -33,7 +33,7 @@ const AboutView = lazy(withBuildRefresh(() => import('./views/company/AboutView'
 const ContactView = lazy(withBuildRefresh(() => import('./views/company/ContactView')));
 const PrivacyView = lazy(withBuildRefresh(() => import('./views/legal/PrivacyView')));
 const TermsView = lazy(withBuildRefresh(() => import('./views/legal/TermsView')));
-const NotFound = lazy(withBuildRefresh(() => import('./pages/NotFound')));
+const NotFoundView = lazy(withBuildRefresh(() => import('./views/errors/NotFoundView')));
 
 /**
  * Whether the app has committed once. The entrance below is for a page that is
@@ -91,7 +91,7 @@ export default function App() {
               <Route path="/contact" element={<ContactView />} />
               <Route path="/privacy" element={<PrivacyView />} />
               <Route path="/terms" element={<TermsView />} />
-              <Route path="*" element={<NotFound />} />
+              <Route path="*" element={<NotFoundView />} />
             </Routes>
           </RouteEntrance>
         </Suspense>

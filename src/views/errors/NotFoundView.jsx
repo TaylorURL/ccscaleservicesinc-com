@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useSEO } from '../hooks/seo/useSEO';
+import { useSEO } from '../../hooks/seo/useSEO';
 
 /**
  * The host serves this route with a 200, because a single-page app answers
@@ -16,7 +16,7 @@ export const metadata = {
   openGraph: { type: 'website' },
 };
 
-export default function NotFound() {
+export default function NotFoundView() {
   useSEO(metadata);
 
   return (

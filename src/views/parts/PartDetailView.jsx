@@ -4,7 +4,7 @@ import { Check, ChevronRight, Plus } from 'lucide-react';
 import CallToAction from '../../components/sections/CallToAction';
 import FormField from '../../components/forms/FormField';
 import PartCard from '../../components/sections/PartCard';
-import NotFound from '../../pages/NotFound';
+import NotFoundView from '../errors/NotFoundView';
 import { company } from '../../constants/company/CompanyConstants';
 import { categoryBySlug } from '../../constants/parts/PartCategoryConstants';
 import { partBySlug, parts } from '../../constants/parts/PartConstants';
@@ -29,7 +29,7 @@ export default function PartDetailView() {
   const { slug } = useParams();
   const part = partBySlug[slug];
 
-  if (!part) return <NotFound />;
+  if (!part) return <NotFoundView />;
   return <PartPage key={part.slug} part={part} />;
 }
 
