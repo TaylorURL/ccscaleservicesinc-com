@@ -1,0 +1,797 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts are self-hosted to skip a second connection. Variable latin cuts: one file covers every weight. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin-variable.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/archivo-latin-variable.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/**
+ * Fallback faces resized to match the real fonts (measured against Arial), so
+ * text doesn't reflow when the real fonts arrive.
+ */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  font-display: swap;
+  size-adjust: 104.97%;
+  ascent-override: 92.29%;
+  descent-override: 22.98%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  font-display: swap;
+  size-adjust: 103.53%;
+  ascent-override: 84.8%;
+  descent-override: 20.28%;
+  line-gap-override: 0%;
+}
+
+/**
+ * Components use semantic tokens, never raw ramps like --steel-700: themes rewrite only
+ * the semantic layer. Teal is kept for the one main action on a page.
+ */
+:root {
+  --steel-50: #f2f5fb;
+  --steel-100: #e3eaf6;
+  --steel-200: #c7d4ee;
+  --steel-300: #a0b5e1;
+  --steel-400: #7492cd;
+  --steel-500: #5273b9;
+  --steel-600: #3f5f9f;
+  --steel-700: #2850a0;
+  --steel-800: #22417f;
+  --steel-900: #1a3161;
+  --steel-950: #0f1d3c;
+
+  --teal-300: #79d1e0;
+  --teal-400: #3bb6cb;
+  --teal-500: #0898b0;
+  --teal-600: #077d92;
+  --teal-700: #066374;
+
+  --red-50: #fef2f2;
+  --red-200: #f4a3a3;
+  --red-300: #fca5a5;
+  --red-600: #b91c1c;
+  --red-900: #33201f;
+  --red-950: #35181b;
+
+  /* The bar alone: the strip above it scrolls away. */
+  --header-height: 4rem;
+
+  /* One height for every control; 44px is also the touch minimum. */
+  --control-height: 2.75rem;
+
+  /* Zero where the rail is hidden. Must match .action-rail. */
+  --rail-height: 4rem;
+
+  /* Named stacking order, so menus can't end up under the bar they open from. */
+  --layer-behind: -1;
+  --layer-base: 0;
+  --layer-sticky: 30;
+  --layer-dropdown: 40;
+  --layer-sticky-nav: 50;
+  --layer-overlay: 60;
+  --layer-modal: 70;
+  --layer-toast: 80;
+
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --ease-quart-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Shapes are drawn once; each theme only sets the color stops. */
+  --surface-inverse-wash: linear-gradient(
+    140deg,
+    var(--wash-1) 0%,
+    var(--wash-2) 45%,
+    var(--wash-3) 100%
+  );
+  --surface-scrim: linear-gradient(
+    100deg,
+    var(--scrim-1) 0%,
+    var(--scrim-2) 45%,
+    var(--scrim-3) 100%
+  );
+  --grid-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  /* Fixed size, so the grid texture has the same density on short and tall bands. */
+  --grid-size: 2.5rem;
+
+  /* Covers the browser's autofill background, which ignores background-color. */
+  --autofill-cover: 0 0 0 100px var(--surface-field) inset;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 5rem;
+    --rail-height: 0rem;
+  }
+}
+
+/* The dark bands (hero, page header, footer) stay dark in every theme and use their own ink tokens. */
+:root {
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: var(--steel-50);
+  --surface-field: #ffffff;
+  --surface-veil: rgba(255, 255, 255, 0.72);
+  --surface-inverse: var(--steel-950);
+  --wash-1: #0f1d3c;
+  --wash-2: #1a3161;
+  --wash-3: #234a94;
+  --scrim-1: rgba(15, 29, 60, 0.94);
+  --scrim-2: rgba(26, 49, 97, 0.84);
+  --scrim-3: rgba(26, 49, 97, 0.5);
+  --grid-line: rgba(255, 255, 255, 0.05);
+
+  --ink: var(--steel-900);
+  --ink-body: var(--steel-800);
+  --ink-muted: var(--steel-600);
+  --ink-faint: var(--steel-500);
+  --ink-inverse: #ffffff;
+  --ink-inverse-muted: var(--steel-200);
+  --ink-inverse-faint: var(--steel-400);
+
+  --line: var(--steel-100);
+  --line-strong: var(--steel-200);
+  /* Control borders need 3:1 contrast, more than the row hairline. */
+  --line-field: #6d8cc9;
+  --line-inverse: rgba(255, 255, 255, 0.14);
+  --line-inverse-strong: rgba(255, 255, 255, 0.45);
+
+  --accent: var(--teal-600);
+  --accent-hover: var(--teal-700);
+  /* teal-600 passes under white button text but fails as text on the tinted band. */
+  --accent-text: var(--teal-700);
+  --accent-ink: #ffffff;
+  --accent-inverse: var(--teal-300);
+
+  --action: var(--steel-800);
+  --action-hover: var(--steel-900);
+  --action-ink: #ffffff;
+
+  --wordmark: var(--steel-700);
+  --wordmark-sub: var(--steel-500);
+
+  --danger: var(--red-600);
+  --danger-surface: var(--red-50);
+  --danger-ring: var(--red-ring);
+  --red-ring: rgba(185, 28, 28, 0.2);
+
+  --focus: var(--teal-500);
+  --field-ring: rgba(82, 115, 185, 0.2);
+  --selection: rgba(8, 152, 176, 0.24);
+  --placeholder-fill: var(--steel-100);
+  --brand-plate: #ffffff;
+  --overlay: rgba(15, 29, 60, 0.36);
+
+  --shadow-card: 0 1px 2px rgba(11, 24, 38, 0.04), 0 8px 24px -12px rgba(11, 24, 38, 0.16);
+  --shadow-card-hover: 0 4px 6px rgba(11, 24, 38, 0.06), 0 18px 40px -16px rgba(11, 24, 38, 0.26);
+}
+
+/* teal-600 looks muddy on dark, so the accent moves to 400 with dark text on fills. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --surface: #0a1428;
+    --surface-raised: #13203f;
+    --surface-sunken: #0e1a35;
+    --surface-field: #16244a;
+    --surface-veil: rgba(10, 20, 40, 0.7);
+    --surface-inverse: #060d1c;
+    --wash-1: #060d1c;
+    --wash-2: #0f1d3c;
+    --wash-3: #1a3161;
+    --scrim-1: rgba(4, 10, 22, 0.94);
+    --scrim-2: rgba(10, 20, 40, 0.86);
+    --scrim-3: rgba(15, 29, 60, 0.58);
+    --grid-line: rgba(255, 255, 255, 0.04);
+
+    --ink: #eef3fc;
+    --ink-body: #cdd9ef;
+    --ink-muted: #a2b4d6;
+    --ink-faint: #8296bd;
+    --ink-inverse: #f4f8ff;
+    --ink-inverse-muted: #b6c6e4;
+    --ink-inverse-faint: #8ba0c8;
+
+    --line: #22325a;
+    --line-strong: #33477a;
+    --line-field: #5271ab;
+    --line-inverse: rgba(255, 255, 255, 0.12);
+    --line-inverse-strong: rgba(255, 255, 255, 0.4);
+
+    --accent: var(--teal-400);
+    --accent-hover: var(--teal-300);
+    --accent-text: var(--teal-400);
+    --accent-ink: #04222a;
+    --accent-inverse: var(--teal-300);
+
+    --action: var(--steel-600);
+    --action-hover: var(--steel-500);
+    --action-ink: #ffffff;
+
+    --wordmark: #8fb0ee;
+    --wordmark-sub: #7f93bd;
+
+    --danger: var(--red-300);
+    --danger-surface: var(--red-950);
+    --danger-ring: var(--red-ring);
+    --red-ring: rgba(252, 165, 165, 0.24);
+
+    --focus: var(--teal-400);
+    --field-ring: rgba(59, 182, 203, 0.24);
+    --selection: rgba(59, 182, 203, 0.3);
+    --placeholder-fill: #1b2b50;
+    --brand-plate: #ffffff;
+    --overlay: rgba(4, 10, 22, 0.6);
+
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.7);
+    --shadow-card-hover: 0 4px 6px rgba(0, 0, 0, 0.45), 0 18px 40px -16px rgba(0, 0, 0, 0.8);
+  }
+}
+
+:root[data-theme='dark'] {
+  --surface: #0a1428;
+  --surface-raised: #13203f;
+  --surface-sunken: #0e1a35;
+  --surface-field: #16244a;
+  --surface-veil: rgba(10, 20, 40, 0.7);
+  --surface-inverse: #060d1c;
+  --wash-1: #060d1c;
+  --wash-2: #0f1d3c;
+  --wash-3: #1a3161;
+  --scrim-1: rgba(4, 10, 22, 0.94);
+  --scrim-2: rgba(10, 20, 40, 0.86);
+  --scrim-3: rgba(15, 29, 60, 0.58);
+  --grid-line: rgba(255, 255, 255, 0.04);
+
+  --ink: #eef3fc;
+  --ink-body: #cdd9ef;
+  --ink-muted: #a2b4d6;
+  --ink-faint: #8296bd;
+  --ink-inverse: #f4f8ff;
+  --ink-inverse-muted: #b6c6e4;
+  --ink-inverse-faint: #8ba0c8;
+
+  --line: #22325a;
+  --line-strong: #33477a;
+  --line-field: #5271ab;
+  --line-inverse: rgba(255, 255, 255, 0.12);
+  --line-inverse-strong: rgba(255, 255, 255, 0.4);
+
+  --accent: var(--teal-400);
+  --accent-hover: var(--teal-300);
+  --accent-text: var(--teal-400);
+  --accent-ink: #04222a;
+  --accent-inverse: var(--teal-300);
+
+  --action: var(--steel-600);
+  --action-hover: var(--steel-500);
+  --action-ink: #ffffff;
+
+  --wordmark: #8fb0ee;
+  --wordmark-sub: #7f93bd;
+
+  --danger: var(--red-300);
+  --danger-surface: var(--red-950);
+  --danger-ring: var(--red-ring);
+  --red-ring: rgba(252, 165, 165, 0.24);
+
+  --focus: var(--teal-400);
+  --field-ring: rgba(59, 182, 203, 0.24);
+  --selection: rgba(59, 182, 203, 0.3);
+  --placeholder-fill: #1b2b50;
+  --brand-plate: #ffffff;
+  --overlay: rgba(4, 10, 22, 0.6);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.7);
+  --shadow-card-hover: 0 4px 6px rgba(0, 0, 0, 0.45), 0 18px 40px -16px rgba(0, 0, 0, 0.8);
+}
+
+:root[data-theme='gray'] {
+  --surface: #1b1e23;
+  --surface-raised: #24282f;
+  --surface-sunken: #17191d;
+  --surface-field: #262b33;
+  --surface-veil: rgba(27, 30, 35, 0.72);
+  --surface-inverse: #101215;
+  --wash-1: #101215;
+  --wash-2: #1b1e23;
+  --wash-3: #2b323c;
+  --scrim-1: rgba(11, 13, 16, 0.94);
+  --scrim-2: rgba(23, 25, 29, 0.86);
+  --scrim-3: rgba(34, 38, 45, 0.58);
+  --grid-line: rgba(255, 255, 255, 0.05);
+
+  --ink: #f2f4f7;
+  --ink-body: #d3d8e0;
+  --ink-muted: #a7aeba;
+  --ink-faint: #8b93a0;
+  --ink-inverse: #f7f8fa;
+  --ink-inverse-muted: #c3c9d3;
+  --ink-inverse-faint: #9aa2ae;
+
+  --line: #31363f;
+  --line-strong: #454c57;
+  --line-field: #6d7685;
+  --line-inverse: rgba(255, 255, 255, 0.12);
+  --line-inverse-strong: rgba(255, 255, 255, 0.4);
+
+  --accent: #33b3c8;
+  --accent-hover: #6fcede;
+  --accent-text: #33b3c8;
+  --accent-ink: #06222a;
+  --accent-inverse: #6fcede;
+
+  --action: #3a414c;
+  --action-hover: #464e5b;
+  --action-ink: #f2f4f7;
+
+  --wordmark: #e8ebf0;
+  --wordmark-sub: #9aa2ae;
+
+  --danger: var(--red-200);
+  --danger-surface: var(--red-900);
+  --danger-ring: var(--red-ring);
+  --red-ring: rgba(244, 163, 163, 0.24);
+
+  --focus: #33b3c8;
+  --field-ring: rgba(51, 179, 200, 0.24);
+  --selection: rgba(51, 179, 200, 0.28);
+  --placeholder-fill: #2f353e;
+  --brand-plate: #ffffff;
+  --overlay: rgba(11, 13, 16, 0.6);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.68);
+  --shadow-card-hover: 0 4px 6px rgba(0, 0, 0, 0.45), 0 18px 40px -16px rgba(0, 0, 0, 0.78);
+}
+
+/* An explicit choice of light has to beat the system preference above. */
+:root[data-theme='light'] {
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: var(--steel-50);
+  --surface-field: #ffffff;
+  --surface-veil: rgba(255, 255, 255, 0.72);
+  --surface-inverse: var(--steel-950);
+  --wash-1: #0f1d3c;
+  --wash-2: #1a3161;
+  --wash-3: #234a94;
+  --scrim-1: rgba(15, 29, 60, 0.94);
+  --scrim-2: rgba(26, 49, 97, 0.84);
+  --scrim-3: rgba(26, 49, 97, 0.5);
+  --grid-line: rgba(255, 255, 255, 0.05);
+
+  --ink: var(--steel-900);
+  --ink-body: var(--steel-800);
+  --ink-muted: var(--steel-600);
+  --ink-faint: var(--steel-500);
+  --ink-inverse: #ffffff;
+  --ink-inverse-muted: var(--steel-200);
+  --ink-inverse-faint: var(--steel-400);
+
+  --line: var(--steel-100);
+  --line-strong: var(--steel-200);
+  --line-field: #6d8cc9;
+  --line-inverse: rgba(255, 255, 255, 0.14);
+  --line-inverse-strong: rgba(255, 255, 255, 0.45);
+
+  --accent: var(--teal-600);
+  --accent-hover: var(--teal-700);
+  --accent-text: var(--teal-700);
+  --accent-ink: #ffffff;
+  --accent-inverse: var(--teal-300);
+
+  --action: var(--steel-800);
+  --action-hover: var(--steel-900);
+  --action-ink: #ffffff;
+
+  --wordmark: var(--steel-700);
+  --wordmark-sub: var(--steel-500);
+
+  --danger: var(--red-600);
+  --danger-surface: var(--red-50);
+  --danger-ring: var(--red-ring);
+  --red-ring: rgba(185, 28, 28, 0.2);
+
+  --focus: var(--teal-500);
+  --field-ring: rgba(82, 115, 185, 0.2);
+  --selection: rgba(8, 152, 176, 0.24);
+  --placeholder-fill: var(--steel-100);
+  --brand-plate: #ffffff;
+  --overlay: rgba(15, 29, 60, 0.36);
+
+  --shadow-card: 0 1px 2px rgba(11, 24, 38, 0.04), 0 8px 24px -12px rgba(11, 24, 38, 0.16);
+  --shadow-card-hover: 0 4px 6px rgba(11, 24, 38, 0.06), 0 18px 40px -16px rgba(11, 24, 38, 0.26);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* clip, not hidden: hidden breaks the sticky header. */
+    overflow-x: clip;
+    /* Keeps anchor targets from landing under the sticky header. */
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+  }
+
+  body {
+    @apply bg-surface font-sans text-ink antialiased;
+    overflow-x: clip;
+    /* Long emails and model numbers wrap instead of pushing the page sideways. */
+    overflow-wrap: break-word;
+  }
+
+  /* Lets flex and grid children shrink below their content; :where() keeps it overridable. */
+  :where(.flex, .grid) > * {
+    min-width: 0;
+  }
+
+  /* For browsers that ignore scroll-padding. */
+  section[id],
+  article[id],
+  h2[id],
+  h3[id],
+  .field {
+    scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-bold tracking-tight text-ink;
+    /* Keeps long model numbers from pushing headings past a phone screen. */
+    overflow-wrap: anywhere;
+    min-width: 0;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--selection);
+    color: var(--ink);
+  }
+
+  /* touch-manipulation removes the 300ms tap delay. */
+  a,
+  button,
+  summary,
+  [role='button'],
+  label {
+    @apply touch-manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button,
+  summary,
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  /* Icons never shrink: a squeezed icon renders as an empty block. The header quote button hides its label below sm, so its icon is all it has. */
+  :where(a, button, summary, label, [role='button']) svg {
+    flex-shrink: 0;
+  }
+
+  /* An outline, not a ring: its gap is transparent, so it works on light and dark bands. */
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  details:focus-visible,
+  [role='button']:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* transform does nothing on inline boxes, so links dim instead of scaling. :where() keeps utilities able to override. */
+  a:where(:not(.btn)):active {
+    opacity: 0.85;
+  }
+
+  button:where(:not(.btn)):active,
+  summary:active,
+  [role='button']:where(:not(.btn)):active {
+    transform: scale(0.97);
+  }
+
+  a:where(:not(.btn)):hover,
+  button:where(:not(.btn)):hover,
+  summary:hover,
+  [role='button']:where(:not(.btn)):hover {
+    color: var(--accent-text);
+  }
+
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-box-shadow: var(--autofill-cover);
+    box-shadow: var(--autofill-cover);
+    -webkit-text-fill-color: var(--ink);
+    caret-color: var(--ink);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Motion is removed, not shortened; smooth scrolling goes back to a jump. */
+  @media (prefers-reduced-motion: reduce) {
+    /* Dropped, not shortened: a very short fade still shows a frame without the grey. */
+    .skeleton-in {
+      animation: none !important;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      /* Delays go too, or staggered items would still appear one by one. */
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply font-display text-xs font-bold uppercase tracking-eyebrow text-accent-text;
+  }
+
+  /* Scrolls away with the page, so --header-height leaves it out. */
+  .utility-bar {
+    @apply border-b border-line-inverse bg-[color:var(--wash-1)] text-ink-inverse-faint;
+  }
+
+  .utility-bar a {
+    @apply inline-flex items-center gap-2 whitespace-nowrap transition-colors duration-fast hover:text-ink-inverse;
+  }
+
+  /* Its height must match --rail-height. */
+  .action-rail {
+    @apply fixed inset-x-0 bottom-0 z-sticky border-t border-line bg-surface-raised lg:hidden;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .fact-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .fact-table th,
+  .fact-table td {
+    @apply border-b border-line py-3 pr-6 align-top leading-relaxed last:pr-0;
+  }
+
+  .fact-table thead th {
+    @apply font-display text-xs font-bold uppercase tracking-eyebrow text-ink-muted;
+  }
+
+  .fact-table tbody th {
+    @apply font-display font-bold text-ink;
+  }
+
+  .fact-table td {
+    @apply text-ink-muted;
+  }
+
+  /* Transparent border keeps every variant the same height. transform is listed so the press scale animates. */
+  .btn {
+    @apply inline-flex min-h-control select-none items-center justify-center gap-2 rounded border-2 border-transparent font-display text-sm font-bold leading-none tracking-wide transition-[color,background-color,border-color,transform] duration-fast ease-quart-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+
+  .btn-md {
+    @apply px-5 py-2;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-accent-ink hover:bg-accent-hover;
+  }
+
+  .btn-steel {
+    @apply bg-action text-action-ink hover:bg-action-hover;
+  }
+
+  .btn-outline {
+    @apply border-line-field bg-surface-raised text-ink-body hover:border-ink-faint hover:bg-surface-sunken;
+  }
+
+  .btn-ghost-light {
+    @apply border-line-inverse-strong text-ink-inverse hover:border-ink-inverse hover:bg-white/10;
+  }
+
+  .card {
+    @apply rounded-lg border border-line bg-surface-raised shadow-card;
+  }
+
+  /* Only linked cards lift on hover. */
+  .card-lift {
+    @apply transition-[box-shadow,transform] duration-base ease-quart-out hover:-translate-y-0.5 hover:shadow-card-hover;
+  }
+
+  .field-label {
+    @apply block select-none font-display text-xs font-bold uppercase tracking-eyebrow text-ink-muted;
+  }
+
+  /* 16px minimum: smaller and iOS zooms on focus. Fields have their own focus style, so the global outline is off. */
+  /* min-w-0 lets a select shrink below its longest option. */
+  .field {
+    @apply min-h-control w-full min-w-0 rounded border border-line-field px-4 py-2 text-ink transition-[border-color,box-shadow] duration-fast placeholder:text-ink-faint hover:border-ink-faint focus:border-focus;
+    /* Absolute, so iOS doesn't zoom even if the root size is smaller. */
+    font-size: max(1rem, 16px);
+    background-color: var(--surface-field);
+    /* Transparent outline at rest, so focus adds color without moving the text. */
+    outline: 2px solid transparent;
+    outline-offset: 1px;
+  }
+
+  .field:focus-visible {
+    outline-color: var(--focus);
+  }
+
+  /* Never color alone: the field also gets aria-invalid and a message. */
+  .field[aria-invalid='true'] {
+    @apply border-danger focus:border-danger focus:ring-danger-ring;
+  }
+
+  /* Space kept even when empty, so an error doesn't push fields down. */
+  .field-error {
+    @apply flex min-h-[1.25rem] items-start gap-2 text-sm font-medium text-danger;
+  }
+
+  .field-hint {
+    @apply text-sm leading-relaxed text-ink-muted;
+  }
+
+  /* Replaces the native arrow, which looks different on every platform; the option list stays native. */
+  .field-select {
+    @apply cursor-pointer appearance-none pr-11;
+  }
+
+  .icon-lead {
+    @apply flex h-5 shrink-0 items-center;
+  }
+
+  /* Keeps the 44px touch minimum whatever the icon size. */
+  .icon-btn {
+    @apply inline-flex min-h-control min-w-control select-none items-center justify-center rounded transition-[color,background-color,transform] duration-fast active:scale-95;
+  }
+
+  .field-select-chevron {
+    @apply pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-ink-faint;
+  }
+
+  .prose-body {
+    @apply max-w-prose leading-relaxed text-ink-muted;
+  }
+
+  /* The negative margin runs the row to the screen edge, so cut-off chips read as scrollable. */
+  .chip-rail {
+    @apply -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-x-visible sm:px-0 sm:pb-0;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .chip-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* `auto` remembers each height so scrolling back doesn't jump. Never use it on an
+     anchor target: the jump is measured before the section is drawn. */
+  .section-defer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto var(--section-intrinsic, 32rem);
+  }
+
+  .media-frame {
+    @apply overflow-hidden bg-placeholder;
+  }
+
+  /* The full logo is drawn for a light background, so it always gets a light plate. */
+  .brand-plate {
+    @apply flex items-center justify-center rounded bg-brand-plate p-5;
+  }
+
+  .rise-in {
+    animation: rise-in var(--duration-base) var(--ease-quart-out) both;
+  }
+
+  .drop-in {
+    animation: drop-in var(--duration-base) var(--ease-quart-out) both;
+  }
+
+  .pop-in {
+    animation: pop-in var(--duration-fast) var(--ease-quart-out) both;
+  }
+
+  .fade-in {
+    animation: fade-in var(--duration-base) var(--ease-quart-out) both;
+  }
+
+  /* `both` keeps it invisible during the delay, so a fast load shows no grey flash. */
+  .skeleton-in {
+    animation: fade-in var(--duration-base) var(--ease-quart-out) 200ms both;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

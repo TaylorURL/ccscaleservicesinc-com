@@ -1,15 +1,10 @@
 import { Moon, Sun, SunMoon } from 'lucide-react';
-import { THEMES, useTheme } from '../../lib/theme';
-import { iconSize } from '../../lib/icon-size';
+import { THEMES, useTheme } from '../../hooks/theme/useTheme';
+import { iconSize } from '../../utils/icons/IconSizeUtility';
 
 const ICONS = { light: Sun, dark: Moon, gray: SunMoon };
 
-/**
- * A segmented control rather than a cycling button: three themes behind one
- * button means two presses to reach the third and no way to see which is on.
- * The current one is marked by fill and by aria-pressed, so it does not rest on
- * color alone.
- */
+/** Current theme is shown by fill and aria-pressed, not by color alone. */
 export default function ThemeToggle() {
   const { theme, choose } = useTheme();
 

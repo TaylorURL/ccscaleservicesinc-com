@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
-import { company, phoneHref } from '../../content/company';
+import { company, phoneHref } from '../../constants/company/CompanyConstants';
 
-/** Closing band, repeated at the foot of the content pages. */
 export default function CallToAction({
   title = 'Tell us what the scale is doing',
   body = 'Send the make, the model, and the symptom, and you get back either a price or a date on the calendar.',
@@ -13,10 +12,7 @@ export default function CallToAction({
           <h2 className="text-2xl sm:text-3xl">{title}</h2>
           <p className="max-w-prose text-ink-muted">{body}</p>
         </div>
-        {/* shrink-0 keeps the pair on one line: without it the heading beside them
-            takes the width first and the second button drops below the first, which
-            reads as two separate calls to action instead of one with a fallback.
-            On a phone they go full width so the two do not sit at ragged widths. */}
+        {/* shrink-0 keeps both buttons on one line beside the heading. */}
         <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center lg:shrink-0">
           <Link to="/contact" className="btn btn-lg btn-primary">
             Request Service

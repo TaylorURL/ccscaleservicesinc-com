@@ -1,40 +1,23 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * A burst of short lines thrown outward from wherever the page was pressed.
- *
- * The press states on the controls answer the finger on the control itself.
- * This answers it everywhere else, so a press that lands on the page rather
- * than on a button still produces something. It fires on pointerdown rather
- * than on click so it arrives with the press instead of waiting for the
- * release, which on a held button would be a visible delay.
- *
- * It draws on one full-viewport canvas rather than on inserted elements,
- * because a press can land on any node on the page and mutating that node's
- * subtree to decorate it would disturb layout, risk being clipped by an
- * overflow: hidden ancestor, and on a control disturb its own press animation.
- *
- * The canvas never takes the pointer and is hidden from assistive technology:
- * it carries no information, and a reader who cannot see it has missed nothing.
+ * Draws on one full-viewport canvas, not on the pressed element, so layout and
+ * button animations stay untouched. Fires on pointerdown so it doesn't wait for release.
  */
 
-// Spark geometry, in CSS pixels. The count reads as a compass rose rather than
-// as a scatter, which suits a brand whose subject is measurement.
+// In CSS pixels.
 const SPARK_COUNT = 8;
 const SPARK_RADIUS = 20;
 const SPARK_LENGTH = 10;
 const LINE_WIDTH = 2;
 const DURATION = 420;
 
-// The site's --ease-quart-out as a scalar, so the burst decelerates on the same
-// curve as every other motion on the page.
+// Matches --ease-quart-out in index.css.
 const easeQuartOut = (t) => 1 - (1 - t) ** 4;
 
 export default function ClickSpark() {
   const canvasRef = useRef(null);
-  // Live sparks, and the animation frame that is draining them. Both are refs
-  // because the draw loop runs outside React and must not re-render the tree on
-  // every frame.
+  // Refs, not state: the draw loop runs outside React and must not re-render every frame.
   const sparks = useRef([]);
   const frame = useRef(null);
 
@@ -46,10 +29,8 @@ export default function ClickSpark() {
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const schemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-    // The accent is read back off the stylesheet rather than restated here, so
-    // the three themes stay defined in exactly one place. It is re-read on every
-    // theme change because each theme moves the accent to a step that holds up
-    // on its own ground.
+    // Read from the stylesheet so themes are defined in one place; re-read on every
+    // theme change because each theme uses its own accent.
     let stroke = '';
     const readAccent = () => {
       stroke = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
@@ -73,9 +54,7 @@ export default function ClickSpark() {
       context.strokeStyle = stroke;
       context.lineWidth = LINE_WIDTH;
       context.lineCap = 'round';
-      // Each spark is a line whose near end travels out from the click point
-      // while its length shrinks, so the burst reads as thrown rather than as
-      // grown. A spark past its duration is dropped on the frame it expires.
+      // Each spark moves out while its length drops, so the burst looks thrown, not grown.
       sparks.current = sparks.current.filter((spark) => {
         const elapsed = now - spark.start;
         if (elapsed >= DURATION) return false;

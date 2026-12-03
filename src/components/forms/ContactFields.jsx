@@ -1,13 +1,6 @@
 import FormField from './FormField';
 
-/**
- * Name, company, email, phone: the same four fields, in the same order, with the
- * same autocomplete hints, on both request forms.
- *
- * The autocomplete tokens matter more here than on most forms - the visitor is
- * usually standing next to a broken scale, on a phone, and every field the
- * browser can fill is one they do not have to type one-handed.
- */
+/** The four contact fields shared by both request forms, with autocomplete hints. */
 const FIELDS = [
   { name: 'name', label: 'Name', autoComplete: 'name', required: true },
   { name: 'company', label: 'Company', autoComplete: 'organization' },

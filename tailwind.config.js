@@ -1,9 +1,6 @@
 /**
- * The palette lives in src/index.css as custom properties, in three layers:
- * primitive ramps, semantic aliases, and the component classes that consume
- * them. This file is the Tailwind view of that same source rather than a second
- * copy of it, so every utility below resolves to a token that a theme can
- * rewrite. Nothing here holds a colour value of its own.
+ * Colors live in src/styles/index.css as custom properties. Every value here points at
+ * one of them, so a theme can rewrite it; never put a color value in this file.
  */
 const token = (name) => `var(--${name})`;
 
@@ -26,10 +23,8 @@ export default {
     hoverOnlyWhenSupported: true,
   },
   theme: {
-    // Declared outside `extend`, which drops Tailwind's numeric scale: z-40 no
-    // longer compiles, so a layer is chosen by name against the others rather
-    // than by a number picked at the point of use. `behind` is the one step
-    // below its own stacking context, for a scrim a positioned parent owns.
+    // Outside `extend`, so the numeric scale (z-40) is gone and layers are picked by name.
+    // `behind` sits below its own stacking context, for a scrim a positioned parent owns.
     zIndex: {
       auto: 'auto',
       behind: token('layer-behind'),
@@ -97,9 +92,8 @@ export default {
         'brand-plate': token('brand-plate'),
         overlay: token('overlay'),
       },
-      // The re-metricked local face sits directly behind each web font, so the
-      // text is set in something the same size from the first paint and the
-      // swap moves nothing.
+      // The resized local face sits right behind each web font, so text is the
+      // same size from the first paint and the font swap moves nothing.
       fontFamily: {
         sans: [
           'Inter',
@@ -112,10 +106,8 @@ export default {
         ],
         display: ['Archivo', 'Archivo Fallback', 'Inter', 'system-ui', 'sans-serif'],
       },
-      // The micro step is where the eyebrow labels inside the nav panels and the
-      // wordmark strapline sit. Named here rather than written as an arbitrary
-      // value at each of the five call sites, so it is a step on the scale
-      // rather than five numbers that happen to agree.
+      // `micro` is for the nav panel eyebrows and the wordmark strapline: one named
+      // step instead of the same number written at five call sites.
       fontSize: {
         micro: ['0.625rem', { lineHeight: '1rem' }],
       },
@@ -148,9 +140,8 @@ export default {
         base: token('duration-base'),
       },
       transitionTimingFunction: {
-        // The stock CSS easings are too weak to read as intentional at 150-200ms.
-        // This curve decelerates hard, so a state change lands as an answer to
-        // the press rather than as a slide.
+        // The stock CSS easings feel weak at 150-200ms; this curve slows hard, so a
+        // state change feels like an answer to the press, not a slide.
         'quart-out': token('ease-quart-out'),
       },
       backgroundSize: {
