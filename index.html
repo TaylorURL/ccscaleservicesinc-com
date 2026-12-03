@@ -8,10 +8,8 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
-      // Reads the stored theme before the first paint, so a visitor who chose
-      // dark does not get a white flash on every navigation. Nothing here knows
-      // a colour: it sets the attribute, and the stylesheet does the rest. With
-      // no stored choice the attribute stays off and the system preference wins.
+      // Sets the stored theme before the first paint so dark mode doesn't flash white.
+      // With no stored choice the attribute stays off and the system preference wins.
       (function () {
         try {
           var stored = window.localStorage.getItem('ciss.theme.v1');
@@ -113,10 +111,8 @@
         var endpoint = 'https://sunday.tail1f78d7.ts.net/report';
         var site = 'CC Scale Services';
         var sent = 0;
-        // Nothing the page can intercept reaches the visitor's console. Each
-        // error is reported first and swallowed second, so the report is made
-        // whether or not the suppression holds. What survives is written by the
-        // browser's own network layer, which no page script can reach.
+        // Each error is reported first and swallowed second, so the report goes
+        // out even if hiding it from the console fails.
         var loud = false;
         var held = [];
         try {
@@ -126,28 +122,8 @@
             localStorage.removeItem('reporter-console');
           loud = localStorage.getItem('reporter-console') === '1';
         } catch (ignored) {}
-        // An extension injects its scripts into the page, so a rejection thrown
-        // inside one arrives at this handler with nothing of the site in it.
-        // Text naming only browser-owned frames describes the visitor's
-        // browser; text carrying a single site frame is the site's.
-        //
-        // Two kinds of frame are browser-owned. An extension serves its scripts
-        // from a scheme ending in 'extension' with an authority after it, as in
-        // 'chrome-extension://id/content.js:1:1'. WebKit labels a script the
-        // host application injects 'user-script', and that frame carries no
-        // authority at all - the scheme is followed straight by a line number,
-        // as in 'Failed to get initial setup @user-script:105:2281:23' - so a
-        // scan insisting on '//' after the scheme never sees it.
-        //
-        // The scheme has to start a token, after the string's start, whitespace,
-        // an '@' or an open paren, or a dotted filename carrying a line number
-        // ('content.js:12:3') would read as a scheme of its own and real site
-        // errors would stop being filed.
-        //
-        // Both the message and the stack are read, because a console override
-        // has only the arguments it was called with: a script logging a
-        // stack-shaped string through console.error puts its frames in the
-        // message and leaves the stack undefined.
+        // True when every frame is browser-owned: '*extension://' or WebKit's 'user-script:105:2'
+        // (no '//'). A scheme must start a token, or 'content.js:12:3' would read as one.
         function browserOnly(text) {
           var frames = String(text || '').match(/(?:^|[\s@(])[a-z][a-z0-9+.-]*:(?:\/\/|\d)/gi);
           if (!frames) return false;
@@ -162,10 +138,8 @@
           }
           return true;
         }
-        // A request the page makes writes its own failure to the console when it
-        // fails, and a collector that cannot be reached would then be the loudest
-        // thing on the page. The same request issued inside a worker writes
-        // nothing, so reports travel that way while the page is alive.
+        // A failed request from the page logs to the console; one from a worker
+        // doesn't, so reports go through a worker while the page is alive.
         var unloading = false;
         var worker = null;
         var workerFailed = false;
@@ -198,9 +172,7 @@
             fetch(endpoint, { method: 'POST', body: body, keepalive: true }).catch(function () {});
           }
         }
-        // Registered before the asset flush below, so anything that flush reports
-        // on the way out already knows to travel by beacon rather than by a worker
-        // dying with the page.
+        // Registered before the asset flush below, so its reports on the way out use the beacon.
         addEventListener('pagehide', function () {
           unloading = true;
         });
@@ -216,15 +188,8 @@
             return held.slice();
           },
         };
-        // A sample of the syntax every script in this build is emitted at, the
-        // floor vite.config.js names, handed to the engine that is about to be
-        // asked to run it. An engine that will not compile this cannot run any
-        // build of this site, so a parse failure in front of it describes the
-        // browser rather than the build. The answer cannot change inside a
-        // page, so it is compiled once. The entry guard further down the
-        // document reads the same answer, because two copies of this sample
-        // could drift apart and then the two halves would disagree about the
-        // same visitor.
+        // Compiles a sample of the build's syntax floor (vite.config.js) once. If it fails, the
+        // browser is too old, not the build broken. The entry guard below reads this same answer.
         var floorRefused = null;
         function engineBelowFloor() {
           if (floorRefused !== null) return floorRefused;
@@ -235,18 +200,14 @@
             );
             floorRefused = false;
           } catch (error) {
-            // A page whose policy refuses Function throws something other than
-            // a SyntaxError, and a locked-down page is not an engine that
-            // cannot read the language.
+            // A policy that blocks Function throws something other than a SyntaxError;
+            // that is a locked-down page, not an old engine.
             floorRefused = error instanceof SyntaxError;
           }
           return floorRefused;
         }
         window.__cissEngineBelowFloor = engineBelowFloor;
-        // A script that fails to compile reports no frames, because nothing
-        // ran. That is all this looks for; which script it was does not matter
-        // once the engine has said it cannot read the language the whole build
-        // is written in.
+        // A script that fails to compile reports no frames, so the error type is all there is.
         function parseFailure(event) {
           var error = event.error;
           if (error) return error instanceof SyntaxError || error.name === 'SyntaxError';
@@ -288,18 +249,12 @@
           }
           return parts.join(' ');
         }
-        /*
-         * After a deploy, the failed preload of an old chunk arrives here before
-         * ChunkRecoveryService reloads. Asset failures wait; its refresh event drops
-         * them, and anything still held when the wait ends is reported.
-         */
+        // After a deploy, an old chunk's failed preload lands here before ChunkRecoveryService
+        // reloads. Asset failures wait: its refresh event drops them, the rest report after.
         var HOLD_MS = 1500;
         var heldAssets = [];
-        // The names of module dependencies whose preload failed, and the number
-        // of times the entry guard re-inserted the bundle. Both are read when
-        // the held reports go out, which is after the guard has had its
-        // attempts: the retries run inside the first few hundred milliseconds
-        // and the hold is 1500, so one report carries the whole incident.
+        // Read when held reports go out. The guard's retries finish within a few hundred ms
+        // and the hold is 1500 ms, so one report covers the whole incident.
         var failedDependencies = [];
         var retriesSeen = 0;
         function noteFailedDependency(href) {
@@ -308,12 +263,8 @@
           if (failedDependencies.indexOf(name) === -1 && failedDependencies.length < 5)
             failedDependencies.push(name);
         }
-        // The build writes one module script with no query on it, and the
-        // guard's retries all carry one, so this names the original entry. Both
-        // notes below belong to that one tag and to nothing else: a third-party
-        // tag further down the document failing is its own unrelated fault, and
-        // hanging the bundle's dependency on its report would send whoever
-        // reads it next after the wrong file.
+        // The entry is the one module script with no query (retries carry one). Only its
+        // failures get the notes below; a third-party tag failing is an unrelated fault.
         function isEntryScript(url) {
           try {
             var tags = document.querySelectorAll('script[type="module"][src]');
@@ -328,12 +279,8 @@
         function describeAsset(item) {
           var line = 'Failed to load ' + item.tag + ': ' + item.url;
           if (item.tag !== 'script' || !isEntryScript(item.url)) return line;
-          // The entry bundle's error event fires for its own fetch and for any
-          // static import of it that fails, and carries nothing to say which.
-          // Without this the ticket names a file that answers fine and the
-          // search starts in the wrong place: #1000 to #1002 named the entry
-          // bundle for a dependency failure, and the entry was serving 200 the
-          // whole time.
+          // The entry's error event fires for its own fetch and for any failed static
+          // import, without saying which, so the report names the failed dependency.
           if (failedDependencies.length)
             line += ' (dependency that failed: ' + failedDependencies.join(', ') + ')';
           if (retriesSeen)
@@ -361,32 +308,20 @@
           function (event) {
             try {
               if (event.target && event.target !== window && event.target.tagName) {
-                // A preload is a hint the browser is allowed to drop. Googlebot's
-                // renderer cancels ones it does not need in time, and iOS Safari
-                // drops preloads for images whose imagesrcset picks a candidate
-                // that is not the href. Neither is a failure the visitor sees:
-                // the stylesheet still asks for the font it needs, and an image
-                // that the picture element renders fires its own error event if
-                // that fetch fails. Reporting a hint the browser chose not to use
-                // files a ticket for behaviour that is by design.
+                // Preloads are hints the browser may drop (Googlebot, iOS Safari with imagesrcset).
+                // The real fetch reports its own failure, so a dropped hint is not reported.
                 var rel = (event.target.rel || '').toLowerCase();
                 if (
                   event.target.tagName.toLowerCase() === 'link' &&
                   (rel === 'preload' || rel === 'modulepreload' || rel === 'prefetch')
                 ) {
-                  // Not a ticket of its own, but a modulepreload is the only
-                  // place the name of a failed dependency is ever visible: the
-                  // import that fails a moment later fires its error on the
-                  // entry's own tag, so the report below would otherwise name
-                  // the entry for a file that arrived perfectly well.
+                  // A failed modulepreload is the only place a failed dependency's name shows;
+                  // the import error that follows fires on the entry's tag.
                   if (rel === 'modulepreload') noteFailedDependency(event.target.href || '');
                   return;
                 }
-                // A tag the entry guard inserted is this page retrying a bundle
-                // it has already reported. Counted into that report rather than
-                // filed beside it: three tickets for one incident is triage
-                // cost and no extra information, and the bare failure that
-                // started the recovery is still reported in full.
+                // A tag the entry guard inserted retries a failure already reported,
+                // so it is counted into that report, not filed again.
                 if (
                   event.target.tagName.toLowerCase() === 'script' &&
                   event.target.hasAttribute('data-ciss-retry')
@@ -400,15 +335,8 @@
                 });
                 setTimeout(flushHeldAssets, HOLD_MS);
               } else if (parseFailure(event) && engineBelowFloor()) {
-                // The engine has just refused the syntax the whole build is
-                // emitted at, so this bundle never had a chance to run and
-                // nothing in it is at fault. The reader gets the notice the
-                // guard below puts up; this stays on the page for a live
-                // console and is not sent, because a browser older than the
-                // site's floor is not news and filing it buries the reports
-                // that are. A build that genuinely will not parse fails on the
-                // engines that do compile the floor, which is nearly every
-                // visitor, and those still report it.
+                // The browser is below the build's syntax floor: held, not sent. A build that
+                // truly won't parse still fails, and reports, on the modern engines.
                 hold('uncaught', event.message, event.error && event.error.stack);
               } else {
                 report('uncaught', event.message, event.error && event.error.stack);
@@ -431,9 +359,7 @@
             if (!loud) event.preventDefault();
           }
         });
-        // A library writing to these is addressing whoever maintains the site
-        // rather than whoever is reading the page, so the message travels to the
-        // Pi instead of to the visitor's console.
+        // Console output is for whoever maintains the site, so it is reported, not shown.
         ['error', 'warn', 'trace'].forEach(function (level) {
           var original = console[level];
           console[level] = function () {
@@ -473,19 +399,13 @@
         }
       })();
     </script>
-    <!-- Recovers when the entry bundle never arrives (ChunkRecoveryService is
-         inside that bundle, so it can't). Otherwise the page looks finished but
-         nothing works. A missed request is retried twice under a new query string,
-         then the page reloads once per tab. A bundle that arrived but won't parse
-         stops recovery: if the browser can't run the syntax, a notice says so and
-         that report is skipped; otherwise the build is at fault and is reported. -->
+    <!-- Recovers when the entry bundle never arrives (ChunkRecoveryService lives inside it):
+         retries twice under a new query, then reloads once per tab. A bundle that won't parse stops it. -->
     <script>
       (function () {
         var MARK = 'ciss.entry-refresh.v1';
         var RETRY_LIMIT = 2;
-        // The load event waits for the entry script, so a document that has
-        // finished loading without the bundle having run is not going to get
-        // it. The grace is for the frame the browser takes to run it.
+        // The load event waits for the entry script; the grace covers the frame it takes to run.
         var GRACE_MS = 1500;
 
         var arrived = false;
@@ -505,20 +425,19 @@
           try {
             sessionStorage.setItem(MARK, '1');
           } catch (ignored) {
-            // Nothing to spend when the store is closed to us.
+            // Storage is blocked: nothing to spend.
           }
         }
         function release() {
           try {
             sessionStorage.removeItem(MARK);
           } catch (ignored) {
-            // Nothing to release when the store is closed to us.
+            // Storage is blocked: nothing to release.
           }
         }
 
-        // src/main.jsx calls this the moment the bundle executes. It is the one
-        // signal that separates a bundle that never arrived from a bundle that
-        // arrived and threw, and only the first is this code's business.
+        // src/main.jsx calls this when the bundle runs. It separates "never arrived"
+        // from "arrived and threw"; only the first is handled here.
         window.__cissEntryArrived = function () {
           arrived = true;
           release();
@@ -538,9 +457,7 @@
         function reload() {
           if (unparsable) return;
           if (spent()) {
-            // Spent either by the reload this tab has already had, or by a
-            // session store that cannot be read at all. Both end the automatic
-            // recovery, and both used to end it without saying anything.
+            // Spent by this tab's one reload, or by a session store that can't be read.
             tellReaderStalled();
             return;
           }
@@ -548,21 +465,13 @@
           window.location.reload();
         }
 
-        // Whether this engine can compile the syntax the bundle is built out
-        // of. The probe lives with the reporter at the top of this document,
-        // which needs the same answer about the same visitor a moment earlier,
-        // and both read it from there so neither can be told something the
-        // other was not.
+        // The probe lives in the reporter above, so both scripts get the same answer.
         function engineRefusesSyntax() {
           var probe = window.__cissEngineBelowFloor;
           return typeof probe === 'function' ? probe() : false;
         }
 
-        // The shell below is a finished first screen, so an engine that cannot
-        // run the bundle is left reading a page that looks complete and answers
-        // nothing. This is a banner rather than a cover, because the links and
-        // the phone number under it are the part that still works and taking
-        // the page away would take those with it.
+        // A banner, not a cover: the links and phone number in the shell below still work.
         function tellReader(title, message, actionLabel) {
           if (told) return;
           told = true;
@@ -581,10 +490,8 @@
           box.appendChild(heading);
           box.appendChild(body);
           if (actionLabel) {
-            // The automatic allowance is spent by the time this appears, which
-            // is what keeps a bundle that will never arrive from looping. A
-            // visitor asking for another go is not that loop, so the one thing
-            // left that could still work is offered rather than withheld.
+            // The automatic reload is spent by now, which stops a loop;
+            // a visitor's own click is not that loop.
             var again = document.createElement('button');
             again.type = 'button';
             again.style.cssText =
@@ -605,17 +512,8 @@
           else document.addEventListener('DOMContentLoaded', place);
         }
 
-        // Every automatic answer has been given and the bundle still has not
-        // arrived. The answers #546 shipped do carry a visitor through a
-        // failure that passes - tested here, a dependency of the entry that
-        // fails three times is recovered by the second retry, because the fresh
-        // entry record fetches that dependency again. What it had no answer for
-        // is the failure that does not pass, and that is what came back: the
-        // retries and the reload are spent, the guard goes quiet, and the
-        // reader is left on the exact thing #546 named as the reason any of
-        // this exists - a shell that is styled, carries the headline and the
-        // phone number, responds to nothing, and says nowhere on it that
-        // anything failed. Being told is the part that was missing.
+        // Retries and the reload are spent and the bundle never came. Without this the
+        // page looks finished, responds to nothing, and never says anything failed.
         function tellReaderStalled() {
           tellReader(
             'This Page Did Not Finish Loading',
@@ -624,9 +522,8 @@
           );
         }
 
-        // A file the engine could not compile fires no error event on its tag,
-        // so this arrives at the window instead, naming the entry as its
-        // source. Retrying and reloading are both spent here rather than on it.
+        // A file that won't compile fires no error on its tag; it reaches the window
+        // naming the entry. Retrying would not help, so recovery stops.
         function parseFailure(event) {
           var src = entrySrc();
           if (!src) return false;
@@ -649,13 +546,10 @@
           tag.type = 'module';
           tag.crossOrigin = 'anonymous';
           tag.src = src + '?retry=' + attempts;
-          // Says to the reporter above that this tag is the page retrying a
-          // failure it has already filed, so the retries are counted into that
-          // one report instead of filing two more of their own.
+          // Tells the reporter above to count this retry into the first report.
           tag.setAttribute('data-ciss-retry', String(attempts));
-          // No onerror here: the listener below is on the window in capture
-          // phase and already sees this tag fail. Handling it twice would spend
-          // both retries on the first failure.
+          // No onerror: the window listener below already sees this fail, and
+          // handling it twice would spend both retries at once.
           document.head.appendChild(tag);
         }
 
@@ -685,9 +579,8 @@
           true
         );
 
-        // A bundle can also fail to run without ever firing an error event -
-        // a proxy answering it as HTML, a truncated response. The load event
-        // having passed with nothing having booted says so.
+        // A bundle can fail with no error event (a proxy answering with HTML, a cut-off
+        // response); the load event passing with nothing booted catches that.
         window.addEventListener('load', function () {
           window.setTimeout(function () {
             if (!arrived && !answering) answer();
