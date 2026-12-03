@@ -129,9 +129,8 @@ export default function Header() {
               className="btn btn-md btn-primary relative whitespace-nowrap"
             >
               <ClipboardList size={iconSize.text} aria-hidden="true" />
-              {/* Visually hidden, not removed, below the small breakpoint: the icon is
-                  decorative, so the link needs this text for its name. nowrap is
-                  restated because returning to the flow resets wrapping. */}
+              {/* Visually hidden, not removed, below sm: the icon is decorative, so this text
+                  names the link. nowrap is restated because returning to the flow resets it. */}
               <span className="sr-only sm:not-sr-only sm:inline sm:whitespace-nowrap">
                 Quote List
               </span>
@@ -278,14 +277,8 @@ function NavPanel({ label, open, onOpen, onClose, children }) {
         />
       </button>
       {open && (
-        // Opaque rather than veiled: the panel covers a page of type with a
-        // page of type, and anything showing through puts the two on top of
-        // each other at the moment a visitor is reading to choose. The width
-        // is capped against the viewport so a centred panel cannot run off
-        // the screen at the narrow end of the desktop range. The space between
-        // the trigger and the panel is padding on a wrapper rather than a
-        // margin on the panel, so the pointer crossing it is still inside the
-        // element that holds the panel open.
+        // The gap above the panel is padding on this wrapper, not a margin, so the
+        // pointer crossing it stays inside the element that holds the panel open.
         <div className="absolute left-1/2 top-full z-dropdown w-[44rem] max-w-[calc(100vw-2.5rem)] -translate-x-1/2 pt-2">
           <div
             role="menu"

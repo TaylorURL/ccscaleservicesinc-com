@@ -1,6 +1,5 @@
 /**
- * Parts are quoted, not priced: `askFor` lists the details a quote needs, and
- * the part page and quote request both show it.
+ * Parts are quoted, not priced: `askFor` lists the details a quote needs.
  * `slug` is a permanent URL. Renaming one breaks every link to it.
  */
 

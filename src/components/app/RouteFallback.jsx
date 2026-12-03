@@ -1,7 +1,6 @@
 /**
- * Copies PageHeader's band at the same size so the page doesn't jump when the
- * chunk lands. Change it in the same edit as PageHeader's container. Hidden for
- * the first 200 ms so a fast load shows no grey flash.
+ * Matches PageHeader's band size so the page doesn't jump when the chunk lands; change both
+ * together. Hidden for the first 200 ms so a fast load shows no grey flash.
  */
 export default function RouteFallback() {
   return (

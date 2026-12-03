@@ -1,9 +1,8 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Draws on one full-viewport canvas, not on the pressed element, so layout,
- * overflow clipping and button press animations stay untouched. Fires on
- * pointerdown so it doesn't wait for release.
+ * Draws on one full-viewport canvas, not on the pressed element, so layout and
+ * button animations stay untouched. Fires on pointerdown so it doesn't wait for release.
  */
 
 // In CSS pixels.
@@ -18,9 +17,7 @@ const easeQuartOut = (t) => 1 - (1 - t) ** 4;
 
 export default function ClickSpark() {
   const canvasRef = useRef(null);
-  // Live sparks, and the animation frame that is draining them. Both are refs
-  // because the draw loop runs outside React and must not re-render the tree on
-  // every frame.
+  // Refs, not state: the draw loop runs outside React and must not re-render every frame.
   const sparks = useRef([]);
   const frame = useRef(null);
 
@@ -32,10 +29,8 @@ export default function ClickSpark() {
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const schemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-    // The accent is read back off the stylesheet rather than restated here, so
-    // the three themes stay defined in exactly one place. It is re-read on every
-    // theme change because each theme moves the accent to a step that holds up
-    // on its own ground.
+    // Read from the stylesheet so themes are defined in one place; re-read on every
+    // theme change because each theme uses its own accent.
     let stroke = '';
     const readAccent = () => {
       stroke = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
@@ -59,9 +54,7 @@ export default function ClickSpark() {
       context.strokeStyle = stroke;
       context.lineWidth = LINE_WIDTH;
       context.lineCap = 'round';
-      // Each spark is a line whose near end travels out from the click point
-      // while its length shrinks, so the burst reads as thrown rather than as
-      // grown. A spark past its duration is dropped on the frame it expires.
+      // Each spark moves out while its length drops, so the burst looks thrown, not grown.
       sparks.current = sparks.current.filter((spark) => {
         const elapsed = now - spark.start;
         if (elapsed >= DURATION) return false;

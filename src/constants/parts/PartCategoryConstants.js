@@ -1,7 +1,6 @@
 /**
- * Kept apart from the parts list because the header and home page load it on
- * every visit, while the parts load only on the parts routes.
- * `slug` is a permanent URL.
+ * Kept apart from the parts list: the header loads this on every visit, the parts only on
+ * the parts routes. `slug` is a permanent URL.
  */
 
 export const partCategories = [

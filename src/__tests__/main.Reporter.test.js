@@ -1,6 +1,5 @@
-// The reporter is inline in index.html, so these tests read the function out of
-// the page and run it. They check that DuckDuckGo's injected user-script errors
-// are dropped while real site errors are still reported.
+// The reporter is inline in index.html, so these tests read the function out of the page.
+// Injected user-script errors must be dropped and real site errors still reported.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

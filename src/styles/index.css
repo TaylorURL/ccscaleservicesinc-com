@@ -732,9 +732,8 @@
     display: none;
   }
 
-  /* Skips rendering offscreen sections until needed; `auto` remembers each height so
-     scrolling back doesn't jump. Never use it on an anchor target: the jump is
-     measured before the section is drawn. */
+  /* `auto` remembers each height so scrolling back doesn't jump. Never use it on an
+     anchor target: the jump is measured before the section is drawn. */
   .section-defer {
     content-visibility: auto;
     contain-intrinsic-size: auto var(--section-intrinsic, 32rem);

@@ -2,10 +2,8 @@ import { useEffect } from 'react';
 import { company } from '../../constants/company/CompanyConstants';
 
 /**
- * Writes each route's head tags on mount, since the site renders on the client.
- * Tags are reused, so `robots` is always written to clear the last route's value.
- * JSON-LD is appended and removed by `data-seo`. Titles get no brand suffix:
- * results cut at about 60 characters.
+ * Head tags are reused across routes, so `robots` is always written to clear the last value.
+ * Titles get no brand suffix: search results cut at about 60 characters.
  */
 
 const SEO_MARK = 'data-seo';

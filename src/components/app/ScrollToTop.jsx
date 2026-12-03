@@ -2,8 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 
 /**
- * Scrolls to the top on a route change, except for anchor links. On back (POP)
- * it restores the saved position, since the router turns off the browser's own.
+ * On back (POP) the saved position is restored, since the router turns off the browser's own.
  * Focus moves with the scroll for screen readers.
  */
 export default function ScrollToTop() {

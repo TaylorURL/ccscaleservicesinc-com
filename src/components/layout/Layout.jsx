@@ -5,10 +5,8 @@ import Header from './Header';
 
 export default function Layout({ children }) {
   return (
-    // The bottom padding is the space the action rail sits over. Reserved on
-    // the column rather than on the footer, so the last thing on any page ends
-    // above the rail instead of behind it, and it collapses to zero at the
-    // width that drops the rail.
+    // Bottom padding reserves the action rail's space on the column, not the footer,
+    // so every page ends above the rail; it is zero where the rail is hidden.
     <div className="flex min-h-dvh flex-col pb-[var(--rail-height)]">
       <a
         href="#main"
