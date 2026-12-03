@@ -20,9 +20,8 @@ export default defineConfig([
     },
     rules: {
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
-      // Route files export their head metadata beside the component, the way a
-      // framework route does; the named exception keeps fast refresh honest
-      // about everything else.
+      // Route files export their head metadata beside the component; only that
+      // name is exempt, so fast refresh still checks everything else.
       'react-refresh/only-export-components': ['error', { allowExportNames: ['metadata'] }],
     },
   },
