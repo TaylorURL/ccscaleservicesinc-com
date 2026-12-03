@@ -50,9 +50,8 @@
 }
 
 /**
- * Components use the semantic tokens, never the raw ramps: themes rewrite only
- * the semantic layer. Using --steel-700 directly in a component is a bug.
- * Teal is kept for the one main action on a page.
+ * Components use semantic tokens, never raw ramps like --steel-700: themes rewrite only
+ * the semantic layer. Teal is kept for the one main action on a page.
  */
 :root {
   --steel-50: #f2f5fb;

@@ -5,9 +5,8 @@ export function useSentRequest() {
   const [sent, setSent] = useState(null);
   const [copied, setCopied] = useState(false);
 
-  // The label reverts on its own, so the button offers the copy again; a
-  // permanent "Copied" reads as a dead control. The timer lives in an effect
-  // rather than in the handler so leaving the page clears it.
+  // "Copied" reverts so the button doesn't look dead. The timer sits in an effect,
+  // not the handler, so leaving the page clears it.
   useEffect(() => {
     if (!copied) return undefined;
     const timer = window.setTimeout(() => setCopied(false), 2000);
