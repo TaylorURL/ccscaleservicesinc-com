@@ -7,7 +7,7 @@ import FormField from '../../components/forms/FormField';
 import PageHeader from '../../components/sections/PageHeader';
 import { company } from '../../constants/companies/CompanyConstants';
 import { focusField, useContactForm } from '../../hooks/forms/useContactForm';
-import { useQuote } from '../../context/quotes/QuoteContext';
+import { useQuote } from '../../hooks/quotes/useQuote';
 import { buildQuoteRequest } from '../../utils/quotes/RequestEmailUtility';
 import { useSentRequest } from '../../hooks/quotes/useSentRequest';
 import { useSEO } from '../../hooks/seo/useSEO';

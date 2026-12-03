@@ -8,7 +8,7 @@ import NotFoundView from '../errors/NotFoundView';
 import { company } from '../../constants/companies/CompanyConstants';
 import { categoryBySlug } from '../../constants/parts/PartCategoryConstants';
 import { partBySlug, parts } from '../../constants/parts/PartConstants';
-import { useQuote } from '../../context/quotes/QuoteContext';
+import { useQuote } from '../../hooks/quotes/useQuote';
 import { fitDescription, useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema, partSchema } from '../../utils/seo/StructuredDataUtility';
 import { iconSize } from '../../utils/icons/IconSizeUtility';

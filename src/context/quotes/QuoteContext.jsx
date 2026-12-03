@@ -1,14 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
 
 export const QuoteContext = createContext(null);
-
-export function useQuote() {
-  const context = useContext(QuoteContext);
-  if (!context) {
-    throw new Error('useQuote must be used inside a QuoteProvider');
-  }
-  return context;
-}
 
 /**
  * Mirrors the list to localStorage. Storage calls are wrapped because they
