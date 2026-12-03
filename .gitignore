@@ -34,8 +34,9 @@ Thumbs.db
 !.env.example
 .intelligence/
 INTELLIGENCE.md
-# A symlink the harness resolves onto the two above.
+# The names the harness resolves are symlinks onto the two above.
 .claude
+CLAUDE.md
 .fleet/
 .junie/
 *.iml
