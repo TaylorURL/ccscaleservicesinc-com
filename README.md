@@ -6,8 +6,6 @@ Website for a scale calibration, repair and parts shop in Huffman, Texas.
 
 [ccscaleservices.com](https://ccscaleservices.com)
 
-<img src="https://img.shields.io/badge/version-2026.48.0-2850a0?style=for-the-badge" alt="Version 2026.48.0" />
-
 There's no backend. Customers build a parts list like a cart, and when they send it the browser writes the email for them. Nothing about the customer gets stored anywhere.
 
 The list lives in `QuoteProvider` and is mirrored to `localStorage`, so closing the tab doesn't lose it. The storage calls are wrapped because they throw when someone has site data blocked. `src/lib/request-email.js` turns the list into plain text and a `mailto:` link, and the text is shown on screen too, since a `mailto:` does nothing on a machine with no mail client.
