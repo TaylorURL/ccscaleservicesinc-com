@@ -1,16 +1,8 @@
-// The extension is spelled out so this module loads in plain Node, where the
-// crawl-file generator imports it, as well as through the bundler.
+// Extension spelled out so plain Node (the crawl-file script) can load it.
 import { company, hasAddress } from '../../constants/company/CompanyConstants.js';
 
-/**
- * Structured data is how a service business shows up as a business instead of
- * as a page: the panel carrying the phone number, the hours, and the service
- * area. Google drops a block that references a field it cannot verify, so an
- * optional field whose source in `company` is blank is omitted here rather than
- * emitted empty.
- */
+/** A field with a blank source in `company` is left out: Google drops blocks with unverifiable fields. */
 
-/** Identity block for the organization, referenced by the other blocks. */
 export function localBusinessSchema() {
   const schema = {
     '@context': 'https://schema.org',
@@ -58,7 +50,6 @@ export function localBusinessSchema() {
   return schema;
 }
 
-/** One service, tied back to the business identity. */
 export function serviceSchema(service) {
   return {
     '@context': 'https://schema.org',
@@ -71,11 +62,7 @@ export function serviceSchema(service) {
   };
 }
 
-/**
- * A catalog part. Parts are quoted, not priced, so the offer carries
- * availability and a quote URL with no price attached. Claiming a price the
- * site does not publish is what gets a product listing rejected.
- */
+/** No price: claiming one the site doesn't publish gets the listing rejected. */
 export function partSchema(part) {
   return {
     '@context': 'https://schema.org',
@@ -98,7 +85,6 @@ export function partSchema(part) {
   };
 }
 
-/** Trail for a nested page, so search results show the path rather than a bare URL. */
 export function breadcrumbSchema(trail) {
   return {
     '@context': 'https://schema.org',
@@ -112,7 +98,6 @@ export function breadcrumbSchema(trail) {
   };
 }
 
-/** Question and answer pairs, eligible for the expandable results block. */
 export function faqSchema(entries) {
   return {
     '@context': 'https://schema.org',

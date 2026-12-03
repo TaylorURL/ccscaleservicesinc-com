@@ -2,15 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { company } from '../../constants/company/CompanyConstants';
 
 /**
- * Quote and service requests leave as email rather than through a backend, so
- * the site has no server, no database, and nothing holding customer details.
- * The composed message is the deliverable: sales has to be able to act on it
- * without opening the site or asking a follow-up question, which is why the
- * per-line details ride along with each part.
- *
- * The plain text is built separately from the mailto link so the request page
- * can show it on screen. A mailto opens nothing on a machine with no mail client
- * configured, and a visitor who can see and copy the message is not stuck.
+ * Requests go out as email, so there is no server. The plain text is built
+ * apart from the mailto link so the page can show it when no mail app opens.
  */
 
 function formatQuoteLines(items) {
@@ -68,15 +61,7 @@ function toMailto(recipient, subject, body) {
   return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-/**
- * Holds the request a page has just handed to the mail program, and the state
- * of the button that copies it.
- *
- * Both request pages do the same thing once the form validates: hand the
- * message to the mail program, keep it on screen for a visitor whose machine
- * opened nothing, and offer it as a copy. The pages differ only in what they
- * compose, so the composed message is the argument and the rest lives here.
- */
+/** Shared by both request pages: holds the sent message and the copy button state. */
 export function useSentRequest() {
   const [sent, setSent] = useState(null);
   const [copied, setCopied] = useState(false);

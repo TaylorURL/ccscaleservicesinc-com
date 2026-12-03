@@ -10,10 +10,7 @@ import { searchParts } from '../../constants/parts/PartConstants';
 import { fitDescription, useSEO } from '../../hooks/seo/useSEO';
 import { iconSize } from '../../utils/icons/IconSizeUtility';
 
-/**
- * The catalog filters by query string, so the head follows the category in
- * view while the canonical stays on the one indexable address, `/parts`.
- */
+/** Filters by query string; the canonical stays on `/parts`. */
 export const metadata = (category) => ({
   title: category
     ? `${category.name} for Industrial Scales`
@@ -63,9 +60,6 @@ export default function PartsView() {
       />
 
       <div className="container-page flex flex-col gap-6 py-10">
-        {/* Search leads, because a visitor who knows the part name is the one with
-            the shortest path to a quote. The count sits beside it so a filter that
-            narrows to nothing says so before the reader scrolls to find out. */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative w-full sm:max-w-xs">
             <Search
@@ -91,9 +85,7 @@ export default function PartsView() {
           </p>
         </div>
 
-        {/* Seven filters left to wrap stack six rows deep on a phone and push the
-            catalog below the fold. The rail holds them to one scrolling row at
-            that width and wraps them normally once there is room. */}
+        {/* One scrolling row on a phone so the filters don't push the catalog below the fold. */}
         <div className="chip-rail items-center">
           <button
             type="button"
@@ -120,11 +112,7 @@ export default function PartsView() {
 
         {results.length > 0 ? (
           <>
-            {/* The cards carry h3, and the page title is the h1, so the level
-                between them has to exist for the list to be reachable by
-                heading. Nothing above the grid names it on screen - the search
-                row leads - so the heading is there for the reader who navigates
-                by structure. */}
+            {/* Visually hidden h2 between the h1 and the card h3s, for heading navigation. */}
             <h2 className="sr-only">Parts</h2>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {results.map((part) => (

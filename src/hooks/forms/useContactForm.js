@@ -1,21 +1,11 @@
 import { useCallback, useState } from 'react';
 
-/**
- * The four identity fields are asked for on both the contact form and the quote
- * form, so who is asking, what counts as an answer, and what a reader is told
- * when it is not one all live here rather than in each page.
- *
- * Messages name the cause and the fix, because "Invalid input" tells a reader
- * that something is wrong and nothing about what to do next.
- */
-
 const emptyContact = { name: '', company: '', email: '', phone: '' };
 
-/** Ordered, so a failed submit can move focus to the first field that needs work. */
+/** Ordered, so a failed submit can focus the first bad field. */
 const contactFieldOrder = ['name', 'company', 'email', 'phone'];
 
-// Deliberately loose: the only thing worth catching here is an address that
-// cannot reach anybody. Anything stricter rejects addresses that do.
+// Loose on purpose: stricter patterns reject real addresses.
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function validateContact(contact) {
@@ -31,11 +21,7 @@ function validateContact(contact) {
   return errors;
 }
 
-/**
- * Holds the contact block for a page, validates a field once the reader has
- * finished with it rather than on every keystroke, and hands back the first
- * field that needs attention after a failed submit.
- */
+/** Validates each field when the reader leaves it, not on every keystroke. */
 export function useContactForm(extraValidate) {
   const [contact, setContact] = useState(emptyContact);
   const [errors, setErrors] = useState({});
@@ -80,7 +66,6 @@ export function useContactForm(extraValidate) {
   return { contact, errors, touched, change, blur, validate };
 }
 
-/** Moves focus and the viewport to the field a reader has to fix. */
 export function focusField(id) {
   const element = document.getElementById(id);
   if (element) element.focus();

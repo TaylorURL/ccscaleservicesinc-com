@@ -13,7 +13,6 @@ import { fitDescription, useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema, partSchema } from '../../utils/seo/StructuredDataUtility';
 import { iconSize } from '../../utils/icons/IconSizeUtility';
 
-/** Head metadata for one part page, built from the catalog entry it renders. */
 export const metadata = (part) => ({
   title: `${part.name} for Industrial Scales`,
   description: fitDescription(
@@ -33,11 +32,7 @@ export default function PartDetailView() {
   return <PartPage key={part.slug} part={part} />;
 }
 
-/**
- * Keyed on the slug by its parent so that navigating between two parts remounts
- * the page. Without the remount, the quantity and details a visitor typed for
- * one part would carry over onto the next one they open.
- */
+/** Keyed on the slug by its parent, so typed quantity and details don't carry to the next part. */
 function PartPage({ part }) {
   const { addItem, has } = useQuote();
   const [quantity, setQuantity] = useState(1);
@@ -71,8 +66,7 @@ function PartPage({ part }) {
   return (
     <>
       <nav aria-label="Breadcrumb" className="border-b border-line bg-surface-sunken">
-        {/* Scrolls as one row on a phone rather than wrapping: a trail broken
-            over two lines stops reading as a path. */}
+        {/* One scrolling row on a phone: a wrapped trail stops reading as a path. */}
         <div className="container-page py-4">
           <ol className="chip-rail items-center font-display text-sm font-bold">
             {trail.map((crumb, index) => {
@@ -143,8 +137,7 @@ function PartPage({ part }) {
 
             <div className="flex flex-col gap-6">
               <div className="max-w-[7rem]">
-                {/* Clamping waits for blur; clamping per keystroke would snap the
-                  field back to 1 the moment someone clears it to retype. */}
+                {/* Clamp on blur, not per keystroke, so clearing the field to retype works. */}
                 <FormField
                   id="quantity"
                   label="Quantity"
@@ -192,8 +185,7 @@ function PartPage({ part }) {
                 {justAdded ? 'Added' : 'Add to Quote'}
               </button>
 
-              {/* The live region has to exist before its content changes, so the
-                  wrapper stays mounted and only the link comes and goes. */}
+              {/* The live region must exist before its content changes, so the wrapper stays mounted. */}
               <div aria-live="polite">
                 {onList && (
                   <Link to="/quote" className="rise-in btn btn-md btn-outline w-full">
@@ -206,10 +198,7 @@ function PartPage({ part }) {
         </div>
       </article>
 
-      {/* The page ground rather than the sunken surface, and no rule of its own:
-          the closing band below is tinted and ruled, and a second ruled band
-          straight above it reads as one block split by a double line. The space
-          and the heading are what open this section. */}
+      {/* No sunken surface or rule: the band below is ruled, and two would read as a double line. */}
       {related.length > 0 && (
         <section className="section-defer [--section-intrinsic:25.5rem]">
           <div className="container-page flex flex-col gap-8 py-14">

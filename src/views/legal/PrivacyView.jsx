@@ -1,15 +1,6 @@
 /**
- * The policy states what the site does, so it is only correct while the code
- * matches it. Four things carry information today: the two request forms, which
- * compose an email in the visitor's own mail program; the quote list, which
- * stays in their browser; and the two scripts in index.html that do send data
- * off the page, a counter and an error reporter. Anything else wired in - a form
- * backend, an embedded map, a chat widget - is described here in the same edit.
- *
- * The question the page exists to answer is which of those leave the browser
- * and where they go, and that is a table rather than six paragraphs to read in
- * order. It leads, and the prose under it is where a reader goes for the one
- * row they came about.
+ * Must match what the code does: update this page in the same change that adds
+ * anything that sends data, like a form backend, map or chat widget.
  */
 import PageHeader from '../../components/sections/PageHeader';
 import { company } from '../../constants/company/CompanyConstants';
@@ -23,7 +14,6 @@ export const metadata = {
   openGraph: { type: 'website' },
 };
 
-/** Every path by which anything typed or observed here could leave the browser. */
 const FLOWS = [
   {
     what: 'The two request forms',
@@ -71,8 +61,7 @@ export default function PrivacyView() {
 
         <section className="flex flex-col gap-4">
           <h2 className="text-xl">What leaves your browser</h2>
-          {/* The table is wider than a phone, so it scrolls in its own box
-              rather than taking the page sideways with it. */}
+          {/* Scrolls in its own box: the table is wider than a phone. */}
           <div className="overflow-x-auto">
             <table className="fact-table">
               <caption className="sr-only">
@@ -109,9 +98,6 @@ export default function PrivacyView() {
           </p>
         </section>
 
-        {/* The two scripts are the only things here that talk to a server
-            without being asked to, so they sit beside each other rather than
-            run together in one paragraph. */}
         <section className="section-defer [--section-intrinsic:13rem] grid gap-6 sm:grid-cols-2">
           <h2 className="text-xl sm:col-span-2">Page counts and errors</h2>
           <div className="flex flex-col gap-3">

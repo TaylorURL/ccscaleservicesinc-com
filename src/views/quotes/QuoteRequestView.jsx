@@ -67,9 +67,7 @@ export default function QuoteRequestView() {
                 </p>
               )}
             </div>
-            {/* Undo rather than a confirmation dialog: the action is one click to
-                reverse, so making every visitor confirm it costs more than the
-                mistake does. */}
+            {/* Undo instead of a confirm dialog: the action is one click to reverse. */}
             <div className="flex flex-col gap-3 sm:flex-row">
               {cleared && (
                 <button
@@ -96,8 +94,7 @@ export default function QuoteRequestView() {
                 <h2 id="items-heading" className="text-2xl">
                   Parts
                 </h2>
-                {/* Destruction hovers red; teal stays reserved for the send
-                    action this page exists to produce. */}
+                {/* Teal is reserved for the send button. */}
                 <button
                   type="button"
                   onClick={() => {
@@ -132,11 +129,8 @@ export default function QuoteRequestView() {
                       </button>
                     </div>
 
-                    {/* The columns hold at every width: a full-width number input
-                        for a two-digit value only makes phone rows taller. */}
                     <div className="grid grid-cols-[6.5rem_1fr] gap-4">
-                      {/* Clamping waits for blur, so clearing the field to
-                          retype does not snap it back to 1 mid-edit. */}
+                      {/* Clamp on blur, so clearing the field to retype works. */}
                       <FormField
                         id={`qty-${item.slug}`}
                         name="quantity"
@@ -181,9 +175,7 @@ export default function QuoteRequestView() {
               <h2 id="contact-heading" className="text-2xl">
                 Where to Send the Quote
               </h2>
-              {/* noValidate hands the messages to the form rather than to the
-                  browser, so every field explains itself the same way in every
-                  browser. */}
+              {/* noValidate: the form shows its own messages, the same in every browser. */}
               <form onSubmit={handleSubmit} noValidate className="card flex flex-col gap-6 p-6">
                 <FormErrorSummary errors={errors} labels={{ name: 'Name', email: 'Email' }} />
                 <ContactFields contact={contact} errors={errors} onChange={change} onBlur={blur} />
@@ -203,9 +195,7 @@ export default function QuoteRequestView() {
                     <Mail size={iconSize.text} aria-hidden="true" />
                     Send Quote Request
                   </button>
-                  {/* The address is longer than the button, so it stays a
-                      caption below it. Inside the label it takes the button to
-                      two lines and gets split across them. */}
+                  {/* Outside the label: inside, the long address would wrap the button to two lines. */}
                   <p className="text-center text-sm text-ink-muted">
                     Opens your mail program addressed to{' '}
                     <span className="whitespace-nowrap font-medium text-ink-body">
@@ -227,8 +217,7 @@ export default function QuoteRequestView() {
                       {sent.body}
                     </pre>
                   </div>
-                  {/* The pinned width keeps the button from resizing when the
-                      label swaps to the shorter Copied. */}
+                  {/* Fixed width so the button doesn't resize when the label changes. */}
                   <button
                     type="button"
                     onClick={copyRequest}

@@ -27,10 +27,7 @@
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://ccscaleservices.com/" />
-    <!-- Static share and identity tags for the fetchers that read the shell
-         without running the app; each route rewrites them as it mounts. The
-         values here are the home route's, because that is the page the shell
-         renders. -->
+    <!-- Home page share tags for fetchers that don't run the app; each route rewrites them. -->
     <meta property="og:title" content="Scale Calibration, Repair, and Parts in Huffman, Texas" />
     <meta
       property="og:description"
@@ -52,25 +49,10 @@
       name="twitter:description"
       content="Compound Industrial Scale Services is a Huffman, Texas scale company: calibration with certificates, repair, preventive maintenance, load cells, and parts."
     />
-    <!-- The one external origin the page reaches on an ordinary visit, for the
-         analytics tag attached at the bottom of this head. Name resolution is
-         the whole of it: a preconnect would run the TLS handshake during the
-         load the tag is deliberately kept out of, and the tag is queued to idle
-         anyway, so only the lookup is worth doing early. -->
+    <!-- DNS lookup only, for the analytics tag that loads at idle. -->
     <link rel="dns-prefetch" href="https://gujgtjqqurildqurpffh.supabase.co" />
-    <!-- The photo behind the home hero is the largest thing on the first
-         screen, and the preload starts it in the head rather than at the point
-         the parser reaches the shell's own markup. Its candidates and the
-         widths they are chosen at are the img's own, restated here because a
-         preload naming a different file than the element picks is a file
-         fetched and never used.
-
-         It is asked for ahead of the two faces below because it is the paint
-         being measured and they are not: the text is already set in a fallback
-         re-metricked to the same space, so a face arriving a moment later swaps
-         without moving a line, while a photo arriving a moment later is the
-         first screen filling in. Three files asked for at once share one
-         connection between them, and this is the one that should have it. -->
+    <!-- Starts the hero photo early, before the fonts, since it's the paint being measured.
+         Its sources and widths must match the img below, or the preloaded file goes unused. -->
     <link
       rel="preload"
       as="image"
@@ -85,9 +67,7 @@
       imagesizes="(max-width: 768px) 75vw, 100vw"
       fetchpriority="high"
     />
-    <!-- Both faces are served from this origin and declared in the stylesheet.
-         The stylesheet is discovered a step later than the document, so the two
-         files are asked for here instead of waiting for it. -->
+    <!-- Preloaded because the stylesheet that declares them is found later. -->
     <link
       rel="preload"
       href="/fonts/inter-latin-variable.woff2"
@@ -309,13 +289,9 @@
           return parts.join(' ');
         }
         /*
-         * A tab open across a deploy asks for a chunk filename the host has
-         * replaced, and the browser fails the preload link before the import
-         * rejects. That first failure arrives here with nothing attached to say
-         * the page is about to reload and fix itself, so asset failures wait
-         * instead of reporting at once. src/services/routes/ChunkRecoveryService.js fires the
-         * refresh event on its way out, which drops them; anything still held
-         * when the wait elapses was a real failure and goes.
+         * After a deploy, the failed preload of an old chunk arrives here before
+         * ChunkRecoveryService reloads. Asset failures wait; its refresh event drops
+         * them, and anything still held when the wait ends is reported.
          */
         var HOLD_MS = 1500;
         var heldAssets = [];
@@ -497,59 +473,12 @@
         }
       })();
     </script>
-    <!-- Keeps a visitor whose entry bundle never arrived from being left on a
-         page that cannot become the site.
-
-         src/services/routes/ChunkRecoveryService.js already answers for a route chunk that goes
-         missing, and it cannot answer for this: it is compiled into the entry
-         bundle, so the one failure it could never cover is the bundle itself
-         not arriving. That recovery has to be in the document or nowhere, which
-         is why it is written out here rather than imported.
-
-         What the visitor is left with without it is quiet rather than broken.
-         The shell below is the home route's first screen and the sheet is in
-         this document, so the page looks finished: it is styled, it has the
-         headline and the phone number, and nothing on it says anything failed.
-         React never mounts, so nothing on it responds either, and because
-         vercel.json rewrites every path to this document, a visitor who asked
-         for /contact or /parts is reading the home page under their own URL
-         with no form and no catalog.
-
-         Three failures reach here and they want different answers. A request
-         that simply did not arrive is answered by asking again, so the bundle
-         is retried twice under a query string - the URL has to differ, or the
-         browser serves back the failure it already cached. A file a deploy
-         replaced cannot be fetched at any address, because the name itself is
-         gone; only a new document naming the file that replaced it recovers
-         that, so the retries fall back to a reload.
-
-         A file that arrived and did not parse is the third, and neither answer
-         fits it: the same bytes parse the same way at another address, and a
-         reload asks the host for the same document again. Both were being
-         spent on it anyway, which downloaded a bundle that could never run a
-         second time and filed the identical fault twice. So a parse failure
-         ends the recovery, and what the reader is owed instead is a word. The
-         engine is asked, at that moment, to compile the syntax the bundle is
-         built out of: refusing it, the engine cannot run any build of this
-         site and the notice says so, above a page whose links and phone number
-         all still work. Compiling it, the engine is one the site targets and
-         the build is at fault, which is a thing for the report to carry and
-         not for the reader to read.
-
-         One reload per tab, which is enough for a build that moved and not
-         enough for a bundle that will never arrive to become a loop, and a
-         store that cannot be read counts as an allowance already spent. A boot
-         that succeeds hands the allowance back, so the next incident gets its
-         own.
-
-         Nothing here quiets the report. The reporter above has already sent
-         'Failed to load script' by the time any of this runs, and it stays
-         sent: a recovery that hid the failure would buy silence at the cost of
-         ever hearing about it again. The one report it holds back is the parse
-         failure it has proved the engine owed nothing - the same engine that
-         gets the notice below - and it holds that one back for the same
-         reason, because a report that arrives on every visit from a browser
-         older than the site is what hides the ones worth reading. -->
+    <!-- Recovers when the entry bundle never arrives (ChunkRecoveryService is
+         inside that bundle, so it can't). Otherwise the page looks finished but
+         nothing works. A missed request is retried twice under a new query string,
+         then the page reloads once per tab. A bundle that arrived but won't parse
+         stops recovery: if the browser can't run the syntax, a notice says so and
+         that report is skipped; otherwise the build is at fault and is reported. -->
     <script>
       (function () {
         var MARK = 'ciss.entry-refresh.v1';
@@ -766,13 +695,8 @@
         });
       })();
     </script>
-    <!-- Traffic analytics. The site key is public by design: it says which
-         site a hit belongs to, and the collector accepts it only from this
-         site's own origins.
-         It is attached after the load event rather than with the document,
-         because a deferred script still competes for the connection and the
-         main thread during the load it is measuring. Nothing on the page
-         depends on it, so the hit is worth as much a moment later. -->
+    <!-- Analytics. The site key is public; the collector accepts it only from this
+         site. Loaded after the load event so it doesn't slow the page it measures. -->
     <script>
       (function () {
         var attach = function () {
@@ -795,15 +719,10 @@
     </script>
   </head>
   <body>
-    <!-- The shell a fetcher that runs no scripts is served: the same landmarks,
-         headline, and contact block the app renders, in the site's own classes.
-         React clears the container before its first paint, so this is what the
-         page is until the bundle lands and what it is to anything that never
-         runs one. Every claim in it comes from src/constants/company/CompanyConstants.js and has
-         to move with it. -->
+    <!-- What fetchers that run no scripts see; React replaces it. Its facts must
+         match src/constants/company/CompanyConstants.js. -->
     <div id="root">
       <div class="flex min-h-dvh flex-col pb-[var(--rail-height)]">
-        <!-- The same strip the app puts above the bar. -->
         <div class="utility-bar">
           <div
             class="container-page flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2 text-xs"
@@ -833,16 +752,8 @@
                 >Compound Industrial Scale Services</span
               >
             </a>
-            <!-- The app's two panel triggers, built on <details> so they open
-                 with no script behind them. Closed, the row is the bar the app
-                 renders; opened, it reaches the same ten destinations, which a
-                 fetcher that runs no scripts would otherwise have to find from
-                 the catalog pages one hop further on.
-
-                 The two lists between the markers are written by
-                 scripts/generate-crawl-files.mjs from the same content modules
-                 the app renders, so a service or a category added there cannot
-                 be missing here. -->
+            <!-- Built on <details> so the panels open without scripts. The lists between
+                 the markers are written by scripts/generate-crawl-files.mjs. -->
             <nav aria-label="Main" class="hidden items-center gap-7 md:flex">
               <details class="relative">
                 <summary
@@ -1061,7 +972,6 @@
           </div>
         </footer>
 
-        <!-- The same rail the app pins to the bottom edge on a phone. -->
         <div class="action-rail">
           <div class="container-page grid grid-cols-2 gap-3 py-2">
             <a href="tel:3468855159" class="btn btn-md btn-steel">Call</a>

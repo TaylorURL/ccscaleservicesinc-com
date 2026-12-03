@@ -63,8 +63,7 @@ export default function ContactView() {
       />
 
       <div className="container-page grid gap-12 py-14 lg:grid-cols-[1.3fr_1fr] lg:py-20">
-        {/* noValidate hands the messages to the form rather than to the browser,
-            so every field explains itself the same way in every browser. */}
+        {/* noValidate: the form shows its own messages, the same in every browser. */}
         <form onSubmit={handleSubmit} noValidate className="card flex flex-col gap-6 p-6 lg:p-8">
           <FormErrorSummary
             errors={{ ...errors, message: messageError }}
@@ -120,8 +119,7 @@ export default function ContactView() {
                   {sent.body}
                 </pre>
               </div>
-              {/* The pinned width keeps the button from resizing when the label
-                  swaps to the shorter Copied. */}
+              {/* Fixed width so the button doesn't resize when the label changes. */}
               <button
                 type="button"
                 onClick={copyRequest}
@@ -138,9 +136,7 @@ export default function ContactView() {
           )}
         </form>
 
-        {/* Where the two columns sit side by side the form runs several screens
-            past this one, so without this the phone number scrolls out of reach
-            at the point where someone gives up on typing and decides to call. */}
+        {/* Sticky, so the phone number stays in reach beside the long form. */}
         <aside className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
           <div className="card flex flex-col gap-6 p-6">
             <h2 className="text-lg">Reach Us Directly</h2>

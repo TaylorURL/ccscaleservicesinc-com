@@ -2,18 +2,9 @@ import { useEffect, useRef } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 
 /**
- * A client-side route change keeps the previous scroll position, which lands a
- * visitor halfway down the page they just opened. Anchor links are left alone so
- * the service links from the footer still jump to their section.
- *
- * Going back is the exception: the browser drops its own scroll restoration once
- * the router takes over the history entry, so the position of each page is kept
- * here and put back on a POP. Without it, backing out of a part lands at the top
- * of the catalog rather than on the row the visitor came from.
- *
- * Focus follows the scroll. A screen reader left on the footer link that started
- * the navigation would otherwise have to walk the whole new page to find out
- * where it is.
+ * Scrolls to the top on a route change, except for anchor links. On back (POP)
+ * it restores the saved position, since the router turns off the browser's own.
+ * Focus moves with the scroll for screen readers.
  */
 export default function ScrollToTop() {
   const { pathname, hash, key } = useLocation();

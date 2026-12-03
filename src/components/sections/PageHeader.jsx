@@ -1,13 +1,6 @@
 /**
- * The dark band at the top of every page below the home page. It carries the
- * same grid texture as the home hero so the band reads as the same material
- * everywhere, not a flat imitation of it.
- *
- * Every gap lives on a container rather than on the element below it, because
- * three of the four children are optional: a margin belonging to the survivor
- * leaves a hole the size of the missing one. The nesting is the grouping -
- * label to title is the tightest step, title to intro is one step wider, and the
- * actions sit a step wider again.
+ * Gaps live on containers, not on children, because three of the four
+ * children are optional and a child's margin would leave a hole.
  */
 export default function PageHeader({ eyebrow, title, intro, children }) {
   return (

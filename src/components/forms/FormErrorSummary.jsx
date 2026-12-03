@@ -1,14 +1,7 @@
 import { AlertCircle } from 'lucide-react';
 import { iconSize } from '../../utils/icons/IconSizeUtility';
 
-/**
- * Three messages spread down a long form are three things to hunt for. Past one
- * error, the form says how many there are at the top and links to each, so the
- * way through is a list rather than a scroll.
- *
- * It renders nothing for a single error: the field's own message is already the
- * whole story, and a summary repeating it is clutter.
- */
+/** Lists and links each error at the top once there are two or more; renders nothing for one. */
 export default function FormErrorSummary({ errors, labels }) {
   const failed = Object.keys(labels).filter((field) => errors[field]);
   if (failed.length < 2) return null;

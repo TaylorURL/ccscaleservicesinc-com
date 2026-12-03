@@ -1,15 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 
 /**
- * Three themes, one attribute. `data-theme` on the document element selects the
- * token block in index.css; with nothing set, the stylesheet follows the
- * visitor's system preference. So "no stored choice" is a real state rather than
- * a silent default to light, and a visitor who has never touched the control
- * still gets the theme their machine is already in.
- *
- * Storage is wrapped because it throws outright in a browser with site data
- * blocked, and a visitor losing their theme choice is a better outcome than the
- * site refusing to render.
+ * With no stored choice, no `data-theme` is set and the stylesheet follows the
+ * system setting. Storage is wrapped because it throws when site data is blocked.
  */
 
 const THEME_KEY = 'ciss.theme.v1';
@@ -31,11 +24,7 @@ function readStoredTheme() {
   }
 }
 
-/**
- * Keeps the browser's own chrome in step with the page. The value is read back
- * off the stylesheet rather than restated here, so the themes stay defined in
- * exactly one place.
- */
+/** Reads the color back from the stylesheet so themes are defined in one place. */
 function syncBrowserChrome() {
   const surface = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim();
   if (!surface) return;

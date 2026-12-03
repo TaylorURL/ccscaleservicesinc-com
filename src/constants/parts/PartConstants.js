@@ -1,24 +1,7 @@
 /**
- * The parts catalog. Each entry becomes a browsable page at /parts/:slug, so the
- * catalog doubles as the site's long-tail search surface: someone typing "shear
- * beam load cell replacement" is looking for one of these pages.
- *
- * Parts are quoted, not priced. Capacity, output, and cable length all move the
- * number, and a customer rarely knows all three when they start. `askFor` is the
- * list of details a quote needs. The part page prints it and the quote request
- * repeats it per line item, which turns a vague "I need a load cell" into
- * something sales can price without a phone call.
- *
- * `slug` is a permanent URL. Retire a part by removing it and letting the page
- * 404. Renaming a slug breaks every link already pointing at it.
- *
- * `name` is Title Case, because it renders as a filter button, a card heading,
- * an `h1`, and a line in a quote email. `summary` and `description` are sentence
- * case; they are prose.
- *
- * `category` names one of the groups in part-categories.js, which is its own
- * module because the header and the home page read it on every visit and this
- * file is read only by the two parts routes.
+ * Parts are quoted, not priced: `askFor` lists the details a quote needs, and
+ * the part page and quote request both show it.
+ * `slug` is a permanent URL. Renaming one breaks every link to it.
  */
 
 export const parts = [
@@ -223,14 +206,9 @@ export const parts = [
   },
 ];
 
-/** Lookup for the part detail route. */
 export const partBySlug = Object.fromEntries(parts.map((part) => [part.slug, part]));
 
-/**
- * Free-text match across the fields a customer would actually type: the part
- * name, what it does, and the phrases they search for instead of the ones the
- * industry uses.
- */
+/** Matches the name, summary and the phrases customers search for. */
 export function searchParts(query) {
   const term = query.trim().toLowerCase();
   if (!term) return parts;

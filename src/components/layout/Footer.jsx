@@ -1,15 +1,3 @@
-/**
- * One band: the mark and what the company does on the left, the ways to reach
- * it on the right, a rule, and the legal line beneath.
- *
- * The eleven services and part categories are not repeated here. They live in
- * the panels the bar opens on every page, on the two catalog pages themselves,
- * in the shell a fetcher without scripts is served, and in the sitemap - so a
- * copy at the foot of every page navigates nothing that is not already one
- * press away, and costs the address and the number the room to be read. What a
- * visitor comes to the bottom of a scale company's page for is the phone
- * number, so that is what is down here.
- */
 import { Link } from 'react-router-dom';
 import { Facebook, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
@@ -34,10 +22,7 @@ export default function Footer({ children }) {
 
   return (
     <footer className="flex flex-col bg-surface-inverse pt-14 text-ink-inverse-muted">
-      {/* The mast takes the width it needs for the name, which is the longest
-          string down here; the reach column holds short lines and takes what
-          is left. Below the large breakpoint they stack rather than splitting
-          a phone screen in half. */}
+      {/* Stacks below the large breakpoint instead of splitting a phone screen. */}
       <div className="container-page grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
         <div className="flex flex-col items-start gap-6">
           <Wordmark tone="light" />
@@ -119,9 +104,6 @@ export default function Footer({ children }) {
           <p className="tabular-nums">
             &copy; {year} {company.legalName}
           </p>
-          {/* The theme control lives with the other site-wide settings rather
-              than in the header, where it would compete with the quote list for
-              the one slot a visitor actually came for. */}
           <div className="flex flex-wrap items-center gap-5">
             <Link to="/contact" className="transition-colors duration-fast hover:text-ink-inverse">
               Contact
@@ -137,9 +119,7 @@ export default function Footer({ children }) {
         </div>
       </div>
 
-      {/* The attribution rail the shell passes down. It paints no ground and
-          names no ink, so it takes both from this band; below the footer it
-          would read in the body's colours instead. */}
+      {/* Paints no background or text color, so it takes both from this band. */}
       {children}
     </footer>
   );

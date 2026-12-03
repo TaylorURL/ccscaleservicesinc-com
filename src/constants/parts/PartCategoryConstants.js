@@ -1,17 +1,7 @@
 /**
- * The six groups the catalog is filed under.
- *
- * They are a separate module from the catalog because they are read in
- * different places at different times. The header's parts menu and the home
- * page's grid name the categories on every visit, so they are in the bundle the
- * first screen loads; the parts themselves are only ever read by /parts and
- * /parts/:slug, which are chunks of their own. Held in one file with the
- * catalog, a category name asked for on the home page brought every part's
- * description, quote fields, and search keywords with it.
- *
- * `slug` is a permanent URL: it is what /parts filters on. `name` is Title
- * Case, because it renders as a filter button and a heading. `blurb` is a
- * sentence.
+ * Kept apart from the parts list because the header and home page load it on
+ * every visit, while the parts load only on the parts routes.
+ * `slug` is a permanent URL.
  */
 
 export const partCategories = [
@@ -49,7 +39,6 @@ export const partCategories = [
   },
 ];
 
-/** Lookup for the category heading and blurb shown above a filtered list. */
 export const categoryBySlug = Object.fromEntries(
   partCategories.map((category) => [category.slug, category])
 );

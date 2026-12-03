@@ -1,12 +1,6 @@
 /**
- * Questions customers ask before they call, answered on the page instead of on
- * the phone. These are also published as FAQ structured data, so each answer is
- * written to stand on its own: a search result may show it without the
- * surrounding page.
- *
- * Keep answers to what is true of the work itself. Anything that varies by
- * customer or by visit, such as response time, price, or coverage, belongs in a
- * conversation.
+ * Also published as FAQ structured data, so each answer must make sense alone.
+ * Leave out anything that varies by customer, like price or response time.
  */
 
 export const faqs = [

@@ -1,11 +1,6 @@
 import { createContext, useContext } from 'react';
 
-/**
- * The quote list is the site's cart: parts a visitor has collected, held until
- * they send them to sales as one request. It is deliberately its own module so
- * the provider component and the pages that read it can both import the context
- * without importing each other.
- */
+/** Its own module so the provider and the pages can import it without importing each other. */
 
 export const QuoteContext = createContext(null);
 

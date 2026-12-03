@@ -17,13 +17,7 @@ export const metadata = {
   openGraph: { type: 'website' },
 };
 
-/**
- * Five services in a three-column grid leave a trailing row of two with a hole
- * where the third would be. Laying the grid out in sixths lets a trailing pair
- * divide the full width between them, so the last row reads as composed rather
- * than as a row that ran out of cards. A trailing single is left as a third,
- * because one card stretched across the full width is the worse of the two.
- */
+/** A sixths grid lets a trailing pair of cards split the full width; a single stays a third. */
 const serviceSpan = (index) =>
   services.length % 3 === 2 && index >= services.length - 2 ? 'lg:col-span-3' : 'lg:col-span-2';
 
@@ -32,12 +26,8 @@ export default function HomeView() {
 
   return (
     <>
-      {/* The scrim over the photo runs darkest where the text sits and lifts
-          toward the right, so the headline clears contrast without the whole
-          image going murky behind it. */}
       <section className="relative overflow-hidden bg-surface-inverse">
-        {/* The largest thing on the first screen, so it is fetched at high
-            priority rather than left to queue behind the stylesheet. */}
+        {/* Largest element on the first screen, so it loads at high priority. */}
         <img
           src="/photos/weighbridge-service-1280.webp"
           srcSet="/photos/weighbridge-service-480.webp 480w, /photos/weighbridge-service-640.webp 640w, /photos/weighbridge-service-960.webp 960w, /photos/weighbridge-service-1280.webp 1280w, /photos/weighbridge-service-1440.webp 1440w, /photos/weighbridge-service-1600.webp 1600w"
@@ -57,15 +47,10 @@ export default function HomeView() {
           className="absolute inset-0 h-full w-full object-cover object-[70%_40%]"
         />
         <div className="absolute inset-0 bg-surface-scrim" aria-hidden="true" />
-        {/* Three steps of space, each on a container: label to title is the
-            tightest, title to lede is one step wider, and the actions sit a step
-            wider again. Spacing carried on the children instead would leave the
-            structure to be inferred from the words. */}
         <div className="container-page relative flex flex-col items-start gap-10 pb-24 pt-16 lg:pb-32 lg:pt-24">
           <div className="flex flex-col items-start gap-6">
             <div className="flex flex-col items-start gap-3">
-              {/* The shared eyebrow accent is tuned for the light pages; on the
-                  photo it needs the lighter step to stay readable. */}
+              {/* The shared eyebrow color is too dark on the photo; use the lighter step. */}
               <p className="eyebrow text-accent-inverse">Industrial and commercial weighing</p>
               <h1 className="max-w-4xl text-4xl leading-tight text-ink-inverse sm:text-5xl lg:text-6xl">
                 Scales that read right, and parts that fit.
@@ -76,8 +61,6 @@ export default function HomeView() {
               out of Huffman, Texas.
             </p>
           </div>
-          {/* Stacked full width on a phone, where two buttons sized to their own
-              labels sit at ragged widths and neither reads as the primary one. */}
           <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
             <Link to="/contact" className="btn btn-lg btn-primary">
               Request Service
@@ -121,8 +104,7 @@ export default function HomeView() {
                 to={`/services#${service.slug}`}
                 className="inline-flex items-center gap-2 font-display text-sm font-bold text-ink-body transition-colors duration-fast after:absolute after:inset-0 group-hover:text-accent-text"
               >
-                {/* All five cards share the visible label, so the service name is
-                    carried for screen readers to keep the links distinguishable. */}
+                {/* All cards share one visible label, so the name is added for screen readers. */}
                 What This Covers<span className="sr-only"> in {service.name}</span>
                 <ArrowRight
                   size={iconSize.chrome}
@@ -186,9 +168,6 @@ export default function HomeView() {
               .
             </p>
           </div>
-          {/* Separated rows rather than a ruled list: at this length the questions
-              are a set of things to open, and a card apiece says that where a
-              hairline between them does not. */}
           <div className="flex flex-col gap-3">
             {faqs.map((faq) => (
               <details key={faq.question} className="group card px-5 py-4">

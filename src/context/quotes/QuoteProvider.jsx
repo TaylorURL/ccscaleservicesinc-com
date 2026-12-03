@@ -2,11 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { QuoteContext } from './QuoteContext';
 
 /**
- * Holds the quote list and mirrors it to localStorage, so a visitor who collects
- * three parts, closes the tab, and comes back tomorrow still has them. Storage
- * is wrapped because it throws outright in a browser with cookies and site data
- * blocked, and a private-window visitor losing their list is a better outcome
- * than the site refusing to render.
+ * Mirrors the list to localStorage. Storage calls are wrapped because they
+ * throw when site data is blocked, and the site must still render.
  */
 
 const STORAGE_KEY = 'ciss.quote.v1';
@@ -32,7 +29,6 @@ export function QuoteProvider({ children }) {
     }
   }, [items]);
 
-  /** Adding a part already on the list bumps its quantity rather than duplicating the row. */
   const addItem = useCallback((part, quantity = 1, details = '') => {
     setItems((current) => {
       const existing = current.find((item) => item.slug === part.slug);
@@ -59,7 +55,6 @@ export function QuoteProvider({ children }) {
 
   const clear = useCallback(() => setItems([]), []);
 
-  /** Puts a cleared list back, so clearing it is a mistake a visitor can undo. */
   const restore = useCallback((previous) => setItems(previous), []);
 
   const value = useMemo(

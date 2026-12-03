@@ -1,33 +1,19 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * A burst of short lines thrown outward from wherever the page was pressed.
- *
- * The press states on the controls answer the finger on the control itself.
- * This answers it everywhere else, so a press that lands on the page rather
- * than on a button still produces something. It fires on pointerdown rather
- * than on click so it arrives with the press instead of waiting for the
- * release, which on a held button would be a visible delay.
- *
- * It draws on one full-viewport canvas rather than on inserted elements,
- * because a press can land on any node on the page and mutating that node's
- * subtree to decorate it would disturb layout, risk being clipped by an
- * overflow: hidden ancestor, and on a control disturb its own press animation.
- *
- * The canvas never takes the pointer and is hidden from assistive technology:
- * it carries no information, and a reader who cannot see it has missed nothing.
+ * Draws on one full-viewport canvas, not on the pressed element, so layout,
+ * overflow clipping and button press animations stay untouched. Fires on
+ * pointerdown so it doesn't wait for release.
  */
 
-// Spark geometry, in CSS pixels. The count reads as a compass rose rather than
-// as a scatter, which suits a brand whose subject is measurement.
+// In CSS pixels.
 const SPARK_COUNT = 8;
 const SPARK_RADIUS = 20;
 const SPARK_LENGTH = 10;
 const LINE_WIDTH = 2;
 const DURATION = 420;
 
-// The site's --ease-quart-out as a scalar, so the burst decelerates on the same
-// curve as every other motion on the page.
+// Matches --ease-quart-out in index.css.
 const easeQuartOut = (t) => 1 - (1 - t) ** 4;
 
 export default function ClickSpark() {

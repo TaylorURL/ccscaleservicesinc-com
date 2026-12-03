@@ -1,13 +1,6 @@
-// The reporter that files browser errors lives inline in index.html, so it is
-// not importable. These tests read the function out of the document and run it,
-// which is what keeps the filter honest: the page is the only place it exists.
-//
-// What it has to get right is the difference between the site failing and the
-// visitor's browser failing inside the page. DuckDuckGo's content-scope runtime
-// is injected under WebKit's 'user-script' scheme, logs its own start-up
-// timeout through console.error, and puts its frames in the message because a
-// console override is handed no stack. Reported as a site fault it is noise;
-// dropped too eagerly it would hide a real error, so both directions are pinned.
+// The reporter is inline in index.html, so these tests read the function out of
+// the page and run it. They check that DuckDuckGo's injected user-script errors
+// are dropped while real site errors are still reported.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -36,10 +29,7 @@ function loadBrowserOnly() {
 
 const browserOnly = loadBrowserOnly();
 
-// The console override is handed no stack, so a filter read over the stack
-// alone sees undefined for every console report and files all of them. Reading
-// the message as well is half the fix and the half a unit test of the function
-// cannot see, so the call site is pinned here too.
+// Console reports carry no stack, so the call site must pass the message too.
 test('the reporter reads both the stack and the message', () => {
   assert.ok(
     html.includes('if (browserOnly(stack) || browserOnly(message)) return;'),
@@ -116,9 +106,8 @@ test('reports a plain message, which names no frame at all', () => {
   assert.equal(browserOnly(undefined), false);
 });
 
-// A dotted filename in a stack carries a line number after a colon exactly the
-// way an authority-less scheme does, so a looser scan would read 'content.js'
-// as browser-owned and the site's own errors would stop being filed.
+// A stricter check than it looks: a loose one would treat 'content.js' as a
+// browser scheme and stop reporting the site's own errors.
 test('does not read a dotted filename as a scheme', () => {
   assert.equal(browserOnly('at handler (content.js:12:3)'), false);
   assert.equal(browserOnly('index-D2GEGQKq.js:1:4216'), false);

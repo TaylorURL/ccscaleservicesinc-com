@@ -26,20 +26,12 @@ export default function ServicesView() {
         intro="We work on the equipment you already have, whoever installed it. Every visit ends with a written record of what was found and what was done."
       />
 
-      {/* Sticks under the header so the jump list is still reachable from the
-          bottom of a page five sections long, which is the only place a reader
-          is likely to want it. It sits a layer below the header and clears the
-          header's own height, so the two stack rather than overlap. The page's
-          scroll-padding already allows for both, so an anchor still lands its
-          heading in view. */}
+      {/* Sticks below the header and clears its height; scroll-padding already allows for both. */}
       <nav
         className="sticky top-header z-sticky border-b border-line bg-surface-veil backdrop-blur"
         aria-label="Services"
       >
         <div className="container-page">
-          {/* The rail keeps the five names on one line at every width; on a phone
-              it scrolls instead of stacking into a five-line block that would
-              push the first service off the screen. */}
           <div className="chip-rail py-3">
             {services.map((service) => (
               <a
@@ -87,9 +79,7 @@ export default function ServicesView() {
                   {service.cta.label}
                 </Link>
               </div>
-              {/* The panel is filled, so stretching it to the height of the prose
-                  beside it leaves a block of colour under the last point.
-                  self-start sizes it to its own contents instead. */}
+              {/* self-start: stretched, the filled panel leaves a block of color under the text. */}
               <ul className="flex flex-col gap-3 self-start rounded-lg bg-surface-sunken p-6">
                 {service.points.map((point) => (
                   <li key={point} className="flex gap-3 text-sm leading-relaxed text-ink-body">

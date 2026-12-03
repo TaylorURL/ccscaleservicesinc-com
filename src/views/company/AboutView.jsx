@@ -1,9 +1,4 @@
-/**
- * The founding year, the credentials, and the service area come from `company`,
- * and each block is skipped while its source is empty, so the page never prints
- * a heading with nothing under it. The prose beside them holds only what is true
- * of the work regardless of those values.
- */
+/** Each block is skipped while its source in `company` is empty. */
 import CallToAction from '../../components/sections/CallToAction';
 import PageHeader from '../../components/sections/PageHeader';
 import { company } from '../../constants/company/CompanyConstants';
@@ -61,8 +56,7 @@ export default function AboutView() {
             box.
           </p>
           <figure className="flex flex-col gap-3">
-            {/* The frame holds the photo's box and its fill from first paint, so
-                the column below it does not jump when the file decodes. */}
+            {/* Holds the photo's size from first paint so the column doesn't jump. */}
             <div className="media-frame aspect-[4/3] rounded-lg border border-line shadow-card">
               <img
                 src="/photos/test-cart-720.webp"
@@ -83,8 +77,7 @@ export default function AboutView() {
           </figure>
         </div>
 
-        {/* The prose column runs well past the end of this one, so the addresses
-            stay in view rather than scrolling off at the top of a long read. */}
+        {/* Sticky, so the addresses stay in view beside the long prose column. */}
         <aside className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
           <div className="card p-6">
             <div className="brand-plate mx-auto w-full max-w-[15rem]">

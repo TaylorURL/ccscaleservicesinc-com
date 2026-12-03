@@ -1,23 +1,6 @@
 /**
- * Keeps a browser holding a build the host no longer serves off the error
- * screen.
- *
- * Every route in App.jsx is a dynamic import of a chunk whose filename carries
- * a content hash, and a deploy replaces those files with new names. A tab left
- * open across a deploy asks for a filename the host no longer has: the import
- * rejects, React.lazy turns the rejection into a render error, and the whole
- * page becomes an error screen for a visitor whose only problem is an old
- * document.
- *
- * The document is what pins a build, so a reload settles it. One reload per tab
- * is allowed, which is enough for a chunk that moved and not enough for a chunk
- * that is genuinely missing to become a loop. A load that succeeds afterwards
- * releases the allowance, so the next deploy gets its own.
- *
- * The refresh is announced on the way out, because the reporter in index.html
- * sees the same missing chunk before this does. The browser fails the preload
- * link first and that failure is a resource error with nothing attached to say
- * the page is about to fix itself; the announcement is what says so.
+ * After a deploy, an open tab asks for chunk files the host no longer has.
+ * One reload per tab picks up the new build; a later good load resets it.
  */
 
 const RELOAD_MARK = 'ciss.build-refresh.v1';
@@ -25,9 +8,7 @@ const RELOAD_MARK = 'ciss.build-refresh.v1';
 /* Named in index.html, where the reporter listens for it. */
 const REFRESH_EVENT = 'ciss:build-refresh';
 
-/* A store that cannot be read cannot gate anything, and an ungated reload over
-   a chunk that will never arrive never stops, so an unreadable store counts as
-   an allowance already spent. */
+/* An unreadable store counts as spent, so a truly missing chunk can't loop. */
 function reloadSpent() {
   try {
     return sessionStorage.getItem(RELOAD_MARK) === '1';
@@ -40,7 +21,7 @@ function spendReload() {
   try {
     sessionStorage.setItem(RELOAD_MARK, '1');
   } catch {
-    // Nothing to spend when the store is closed to us.
+    // Storage is blocked: nothing to spend.
   }
 }
 
@@ -48,7 +29,7 @@ function releaseReload() {
   try {
     sessionStorage.removeItem(RELOAD_MARK);
   } catch {
-    // Nothing to release when the store is closed to us.
+    // Storage is blocked: nothing to release.
   }
 }
 
@@ -71,8 +52,7 @@ export function withBuildRefresh(loader) {
         spendReload();
         window.dispatchEvent(new Event(REFRESH_EVENT));
         window.location.reload();
-        /* The reload is already under way. Settling this promise either way
-           would only put something on screen for the instant before it. */
+        /* Never settles: the page is already reloading. */
         return new Promise(() => {});
       }
     );

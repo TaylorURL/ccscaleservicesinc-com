@@ -1,15 +1,6 @@
 /**
- * The service list drives the services page, the home page grid, and the subject
- * line of a service request, so a service added here shows up in all three.
- *
- * `slug` is the anchor a customer lands on from search results and from the
- * footer, so renaming one breaks inbound links. Add and retire slugs; do not
- * rewrite them.
- *
- * Each service carries its own `cta`, because a button built from the service
- * name reads badly for the longer ones ("Request repair and troubleshooting"),
- * and because parts send the customer to the catalog while the rest send them
- * to the contact form.
+ * `slug` is an anchor that search results and the footer link to: add and
+ * retire slugs, never rename them.
  */
 
 export const services = [

@@ -1,21 +1,6 @@
 /**
- * Services and Parts are the two destinations a visitor actually came for, and
- * each is a set rather than a page: five services, six part categories. A flat
- * link row would put eleven names in the bar or hide all eleven one page deep,
- * so each is a trigger opening a panel that names its contents, with the page
- * dimmed behind it.
- *
- * Each panel is a split rather than a grid of peers: the destinations run
- * plainly down the left, and the right column is the one thing that panel
- * wants clicked - a technician for the services, a quote for the parts. A
- * second column of links would be a longer menu, and a visitor who came to
- * book work would still have to find the way out of it.
- *
- * The strip above the bar carries the number, the desk to write to, and the
- * town. Those are what a visitor wants before they have chosen a page at all,
- * and holding them in the bar is what pushes a bar past the height it is
- * allowed. The strip scrolls away with the page; the bar is what sticks, which
- * is why the header height token counts the bar alone.
+ * The strip above the bar scrolls away and only the bar sticks, so the header
+ * height token counts the bar alone.
  */
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
@@ -42,10 +27,8 @@ const flat = [
   { to: '/contact', label: 'Contact' },
 ];
 
-// Both menus list the same fixed content on every open, so the lists are built
-// once here rather than on the render the press has to wait for. Parts has its
-// own destination in the bar, so the service entry that points at it is dropped
-// from the services menu.
+// Built once, not per render. The services menu drops the entry for Parts,
+// which has its own button in the bar.
 const serviceMenu = services.filter((service) => service.slug !== 'parts');
 const serviceLinks = serviceMenu.map((service) => ({
   to: `/services#${service.slug}`,
@@ -107,9 +90,7 @@ export default function Header() {
     <>
       <UtilityBar />
 
-      {/* The height sits on the bar rather than on the row inside it, so the
-          hairline is drawn inside --header-height, the number the rest of the
-          page offsets against, instead of adding a pixel to it. */}
+      {/* Height sits on the bar so the hairline stays inside --header-height. */}
       <header className="sticky top-0 z-sticky-nav h-header border-b border-line-inverse bg-[color:var(--surface-inverse)] text-ink-inverse">
         <div className="container-page flex h-full items-center justify-between gap-6">
           <Link to="/" className="min-w-0" aria-label={`${company.name} Home`}>
@@ -148,15 +129,9 @@ export default function Header() {
               className="btn btn-md btn-primary relative whitespace-nowrap"
             >
               <ClipboardList size={iconSize.text} aria-hidden="true" />
-              {/* Below the small breakpoint the bar has room for the icon and
-                  nothing else, and the label was being dropped outright. Taken
-                  out of the flow rather than out of the document, it occupies
-                  the same nothing on a phone while still naming the control,
-                  which the icon beside it cannot: it is decorative, so a link
-                  with the label removed is a link with no name at all. The
-                  nowrap the button carries is restated at the width the label
-                  returns, because coming back into the flow restores the
-                  inherited wrapping with it. */}
+              {/* Visually hidden, not removed, below the small breakpoint: the icon is
+                  decorative, so the link needs this text for its name. nowrap is
+                  restated because returning to the flow resets wrapping. */}
               <span className="sr-only sm:not-sr-only sm:inline sm:whitespace-nowrap">
                 Quote List
               </span>
@@ -212,12 +187,8 @@ export default function Header() {
               aria-hidden="true"
               className="fade-in fixed inset-0 z-behind bg-overlay active:transform-none md:hidden"
             />
-            {/* The menu is measured against the visible viewport and scrolls
-                inside itself, so a dozen destinations stay reachable on a short
-                screen instead of running off the bottom with nothing to drag.
-                Containing the overscroll stops the page behind it moving when
-                the list reaches its end, which reads as the menu sliding off
-                its own bar. */}
+            {/* Scrolls inside itself so long lists stay reachable on short screens;
+                overscroll containment keeps the page behind from moving. */}
             <nav
               className="drop-in relative max-h-[calc(100dvh-var(--header-height))] overflow-y-auto overscroll-contain shadow-card-hover md:hidden"
               aria-label="Main"
@@ -239,11 +210,7 @@ export default function Header() {
   );
 }
 
-/**
- * The strip above the bar. The phone and the address are each gated on their own
- * value in `company`, so a blank leaves no empty slot behind, and the strip is
- * dropped rather than drawn as an empty band when none of the three is set.
- */
+/** Each item shows only when its value in `company` is set; no values, no strip. */
 function UtilityBar() {
   if (!company.phone && !company.email.sales && !hasAddress) return null;
 
@@ -270,12 +237,7 @@ function UtilityBar() {
   );
 }
 
-/**
- * How long the pointer may be outside the trigger and its panel before the
- * panel closes. A path from a trigger down to a wide panel rarely runs
- * straight, and a corner cut on the way would otherwise shut the panel before
- * the pointer reaches it.
- */
+/** Grace period before closing, so a curved pointer path to the panel doesn't shut it. */
 const CLOSE_DELAY_MS = 200;
 
 function NavPanel({ label, open, onOpen, onClose, children }) {
@@ -337,7 +299,6 @@ function NavPanel({ label, open, onOpen, onClose, children }) {
   );
 }
 
-/** The plain list every split panel puts down its left column. */
 function PanelRows({ items, onNavigate }) {
   return (
     <ul className="flex flex-col">
@@ -359,11 +320,6 @@ function PanelRows({ items, onNavigate }) {
   );
 }
 
-/**
- * The promoted half of a split panel: one heading, one line, one action. It
- * carries a rule down its left edge rather than a fill, so the panel stays one
- * surface and the split reads as a division of it.
- */
 function PanelFeature({ eyebrow, title, body, children }) {
   return (
     <aside className="flex flex-col gap-4 border-t border-line-inverse pt-5 md:border-l md:border-t-0 md:pl-6 md:pt-0">

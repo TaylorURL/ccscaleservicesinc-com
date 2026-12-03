@@ -3,22 +3,10 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 /**
- * Writes every crawler-facing file from the same content modules the pages
- * render: public/sitemap.xml, public/robots.txt, public/llms.txt, and both the
- * LocalBusiness JSON-LD block and the nav panels' destination lists inside
- * index.html. A part added to the catalog is in the sitemap, llms.txt, and the
- * shell's own navigation on the next build, and a phone number changed in
- * company.js reaches the static structured data without a second edit. Any of
- * these maintained by hand goes stale the first time someone forgets, and a
- * stale one is worse than none, because it points crawlers at claims the site
- * no longer makes.
- *
- * robots.txt is generated here rather than kept as a static file so its
- * `Sitemap:` line cannot name a different domain than the sitemap it points
- * at. Both read the same origin, which comes from VITE_SITE_URL when the host
- * sets one.
- *
- * Runs as the `prebuild` script, ahead of Vite copying `public/` into `dist/`.
+ * Runs as `prebuild`. Writes the sitemap, robots.txt, llms.txt, and the
+ * LocalBusiness JSON-LD and nav lists in index.html from the same constants the
+ * pages use, so none of them go stale. robots.txt is generated so its Sitemap
+ * line uses the same domain as the sitemap.
  */
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,15 +23,9 @@ const { localBusinessSchema } = await import(
   pathToFileURL(resolve(root, 'src/utils/seo/StructuredDataUtility.js'))
 );
 
-/**
- * Vite rewrites `import.meta.env` for the bundle, but this script runs in plain
- * Node, so the same variable has to be read off `process.env` here. Without this
- * the generated files would keep the fallback origin while the pages used the
- * configured one.
- */
+/** Plain Node has no import.meta.env, so read the variable from process.env. */
 const siteUrl = (process.env.VITE_SITE_URL || company.url).replace(/\/$/, '');
 
-/** `changefreq` and `priority` are hints; the ordering below reflects how often each page changes. */
 const staticRoutes = [
   { path: '/', priority: '1.0', changefreq: 'monthly' },
   { path: '/services', priority: '0.9', changefreq: 'monthly' },
@@ -72,11 +54,8 @@ const body = [...staticRoutes, ...partRoutes]
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
 
 /**
- * Crawlers that only collect training data. Named and refused so the stance is
- * a decision rather than a default: a citation in an AI answer sends a customer
- * here, so the fetchers behind those answers stay allowed, while inclusion in a
- * training set sends nothing back. Blocking Google-Extended does not affect
- * Search, and blocking GPTBot does not stop ChatGPT citing the site.
+ * Crawlers that only gather training data are blocked: they send no visitors.
+ * Blocking Google-Extended doesn't affect Search, and blocking GPTBot doesn't stop ChatGPT citing the site.
  */
 const trainingCrawlers = [
   'GPTBot',
@@ -88,13 +67,7 @@ const trainingCrawlers = [
   'meta-externalagent',
 ];
 
-/**
- * The other half of the same decision. Each of these fetches a page because
- * somebody asked a question it answers, and the answer carries a link back, so
- * each is named and allowed rather than left to the wildcard. Naming both lists
- * is what makes the file a position on every crawler that matters, instead of a
- * list of refusals and silence for the rest.
- */
+/** Fetchers that answer questions with a link back are allowed by name. */
 const citationCrawlers = ['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User'];
 
 const robots = [
@@ -107,7 +80,6 @@ const robots = [
   '',
 ].join('\n');
 
-/** The site's shape in one fetch, for readers that take llms.txt over a crawl. */
 const llms = [
   `# ${company.name}`,
   '',
@@ -129,11 +101,7 @@ const llms = [
   '',
 ].join('\n');
 
-/**
- * The static copy of the LocalBusiness block, replaced inside index.html so the
- * shell states the business identity to fetchers that never run the app. The
- * script tag's id is the anchor; everything between its tags is rewritten.
- */
+/** Rewrites everything inside the script tag with this id in index.html. */
 const indexPath = resolve(root, 'index.html');
 const indexHtml = await readFile(indexPath, 'utf8');
 const block = JSON.stringify(localBusinessSchema(), null, 2).replace(/^/gm, '      ');
@@ -145,19 +113,10 @@ if (synced === indexHtml && !indexHtml.includes('id="local-business"')) {
   throw new Error('index.html has no <script id="local-business"> block to sync');
 }
 
-/** Names and blurbs are authored prose, so they are escaped before going into markup. */
 const escape = (value) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-/**
- * One row of a shell nav panel: an anchor, a name, and a one-line description.
- * The description is not decoration - past six destinations a reader picks by
- * it rather than by the name, and a column of bare anchors reads as a sitemap.
- *
- * The indentation is baked into the strings because the result is spliced into
- * index.html, which Prettier formats; a row at the wrong depth shows up as a
- * diff on every build.
- */
+/** The indentation is fixed so Prettier leaves index.html unchanged on every build. */
 const shellRows = (items) =>
   items
     .map(
@@ -176,13 +135,8 @@ const shellRows = (items) =>
     .join('\n');
 
 /**
- * The destination lists inside the shell's two nav panels, keyed by the id of
- * the `<ul>` each one replaces. They come from the same arrays the app's own
- * panels map over, so a service or a category added to the catalog cannot be
- * missing from the markup a fetcher that runs no scripts is served.
- *
- * Parts has its own destination in the bar, so the service entry pointing at it
- * is dropped here for the reason the app drops it.
+ * Keyed by the id of the `<ul>` each list replaces. The services list drops the
+ * Parts entry, as the app does, because Parts has its own button.
  */
 const shellPanels = {
   'shell-services': services
