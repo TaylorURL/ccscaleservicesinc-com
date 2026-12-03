@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 
 /**
  * Head tags are reused across routes, so `robots` is always written to clear the last value.

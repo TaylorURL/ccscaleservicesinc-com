@@ -10,10 +10,10 @@ import {
   company,
   hasAddress,
   phoneHref,
-} from '../../constants/company/CompanyConstants';
+} from '../../constants/companies/CompanyConstants';
 import { services } from '../../constants/services/ServiceConstants';
 import { partCategories } from '../../constants/parts/PartCategoryConstants';
-import { useQuote } from '../../context/quotes/QuoteContext';
+import { useQuote } from '../../hooks/quotes/useQuote';
 import Wordmark from './Wordmark';
 import { iconSize } from '../../utils/icons/IconSizeUtility';
 

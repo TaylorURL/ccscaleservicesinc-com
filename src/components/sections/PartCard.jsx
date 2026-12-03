@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Plus } from 'lucide-react';
 import { categoryBySlug } from '../../constants/parts/PartCategoryConstants';
-import { useQuote } from '../../context/quotes/QuoteContext';
+import { useQuote } from '../../hooks/quotes/useQuote';
 import { iconSize } from '../../utils/icons/IconSizeUtility';
 
 export default function PartCard({ part }) {

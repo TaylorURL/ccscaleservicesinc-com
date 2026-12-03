@@ -3,7 +3,7 @@
  * anything that sends data, like a form backend, map or chat widget.
  */
 import PageHeader from '../../components/sections/PageHeader';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 
 export const metadata = {

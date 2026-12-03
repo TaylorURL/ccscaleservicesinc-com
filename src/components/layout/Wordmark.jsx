@@ -1,4 +1,4 @@
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 
 /**
  * The name is HTML text, not part of the image, so it wraps and is readable by

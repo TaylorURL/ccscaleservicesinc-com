@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { company, phoneHref } from '../../constants/company/CompanyConstants';
+import { company, phoneHref } from '../../constants/companies/CompanyConstants';
 
 export default function CallToAction({
   title = 'Tell us what the scale is doing',

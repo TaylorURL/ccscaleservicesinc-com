@@ -6,7 +6,7 @@ import {
   company,
   hasAddress,
   phoneHref,
-} from '../../constants/company/CompanyConstants';
+} from '../../constants/companies/CompanyConstants';
 import Wordmark from './Wordmark';
 import { iconSize } from '../../utils/icons/IconSizeUtility';
 import { currentYear } from '../../utils/dates/LocalTimeUtility';

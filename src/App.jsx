@@ -16,8 +16,8 @@ const ServicesView = lazy(withBuildRefresh(() => import('./views/services/Servic
 const PartsView = lazy(withBuildRefresh(() => import('./views/parts/PartsView')));
 const PartDetailView = lazy(withBuildRefresh(() => import('./views/parts/PartDetailView')));
 const QuoteRequestView = lazy(withBuildRefresh(() => import('./views/quotes/QuoteRequestView')));
-const AboutView = lazy(withBuildRefresh(() => import('./views/company/AboutView')));
-const ContactView = lazy(withBuildRefresh(() => import('./views/company/ContactView')));
+const AboutView = lazy(withBuildRefresh(() => import('./views/companies/AboutView')));
+const ContactView = lazy(withBuildRefresh(() => import('./views/companies/ContactView')));
 const PrivacyView = lazy(withBuildRefresh(() => import('./views/legal/PrivacyView')));
 const TermsView = lazy(withBuildRefresh(() => import('./views/legal/TermsView')));
 const NotFoundView = lazy(withBuildRefresh(() => import('./views/errors/NotFoundView')));

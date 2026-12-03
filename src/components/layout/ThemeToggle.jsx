@@ -1,5 +1,5 @@
 import { Moon, Sun, SunMoon } from 'lucide-react';
-import { THEMES, useTheme } from '../../hooks/theme/useTheme';
+import { THEMES, useTheme } from '../../hooks/themes/useTheme';
 import { iconSize } from '../../utils/icons/IconSizeUtility';
 
 const ICONS = { light: Sun, dark: Moon, gray: SunMoon };
