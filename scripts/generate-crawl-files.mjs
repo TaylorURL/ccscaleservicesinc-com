@@ -3,10 +3,8 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 /**
- * Runs as `prebuild`. Writes the sitemap, robots.txt, llms.txt, and the
- * LocalBusiness JSON-LD and nav lists in index.html from the same constants the
- * pages use, so none of them go stale. robots.txt is generated so its Sitemap
- * line uses the same domain as the sitemap.
+ * Runs as `prebuild`. Writes the sitemap, robots.txt, llms.txt, and the JSON-LD and nav
+ * lists in index.html from the constants the pages use, so none of them go stale.
  */
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
