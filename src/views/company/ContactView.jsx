@@ -12,7 +12,8 @@ import {
 } from '../../constants/company/CompanyConstants';
 import { services } from '../../constants/services/ServiceConstants';
 import { focusField, useContactForm } from '../../hooks/forms/useContactForm';
-import { buildServiceRequest, useSentRequest } from '../../utils/quotes/RequestEmailUtility';
+import { buildServiceRequest } from '../../utils/quotes/RequestEmailUtility';
+import { useSentRequest } from '../../hooks/quotes/useSentRequest';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { localBusinessSchema } from '../../utils/seo/StructuredDataUtility';
 import { iconSize } from '../../utils/icons/IconSizeUtility';

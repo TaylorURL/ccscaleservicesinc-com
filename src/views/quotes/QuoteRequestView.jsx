@@ -8,7 +8,8 @@ import PageHeader from '../../components/sections/PageHeader';
 import { company } from '../../constants/company/CompanyConstants';
 import { focusField, useContactForm } from '../../hooks/forms/useContactForm';
 import { useQuote } from '../../context/quotes/QuoteContext';
-import { buildQuoteRequest, useSentRequest } from '../../utils/quotes/RequestEmailUtility';
+import { buildQuoteRequest } from '../../utils/quotes/RequestEmailUtility';
+import { useSentRequest } from '../../hooks/quotes/useSentRequest';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { iconSize } from '../../utils/icons/IconSizeUtility';
 
