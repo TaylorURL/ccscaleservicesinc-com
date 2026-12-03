@@ -9,7 +9,7 @@ import {
   company,
   hasAddress,
   phoneHref,
-} from '../../constants/company/CompanyConstants';
+} from '../../constants/companies/CompanyConstants';
 import { services } from '../../constants/services/ServiceConstants';
 import { focusField, useContactForm } from '../../hooks/forms/useContactForm';
 import { buildServiceRequest } from '../../utils/quotes/RequestEmailUtility';

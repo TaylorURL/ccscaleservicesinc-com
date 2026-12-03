@@ -4,7 +4,7 @@ import { PackageSearch, Search } from 'lucide-react';
 import CallToAction from '../../components/sections/CallToAction';
 import PageHeader from '../../components/sections/PageHeader';
 import PartCard from '../../components/sections/PartCard';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 import { categoryBySlug, partCategories } from '../../constants/parts/PartCategoryConstants';
 import { searchParts } from '../../constants/parts/PartConstants';
 import { fitDescription, useSEO } from '../../hooks/seo/useSEO';

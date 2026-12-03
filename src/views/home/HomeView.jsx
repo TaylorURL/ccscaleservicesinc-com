@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import CallToAction from '../../components/sections/CallToAction';
-import { company } from '../../constants/company/CompanyConstants';
-import { faqs } from '../../constants/company/FAQConstants';
+import { company } from '../../constants/companies/CompanyConstants';
+import { faqs } from '../../constants/companies/FAQConstants';
 import { partCategories } from '../../constants/parts/PartCategoryConstants';
 import { services } from '../../constants/services/ServiceConstants';
 import { useSEO } from '../../hooks/seo/useSEO';

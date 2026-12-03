@@ -5,7 +5,7 @@ import ContactFields from '../../components/forms/ContactFields';
 import FormErrorSummary from '../../components/forms/FormErrorSummary';
 import FormField from '../../components/forms/FormField';
 import PageHeader from '../../components/sections/PageHeader';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 import { focusField, useContactForm } from '../../hooks/forms/useContactForm';
 import { useQuote } from '../../context/quotes/QuoteContext';
 import { buildQuoteRequest } from '../../utils/quotes/RequestEmailUtility';

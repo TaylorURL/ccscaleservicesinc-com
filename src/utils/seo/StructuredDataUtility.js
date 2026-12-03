@@ -1,5 +1,5 @@
 // Extension spelled out so plain Node (the crawl-file script) can load it.
-import { company, hasAddress } from '../../constants/company/CompanyConstants.js';
+import { company, hasAddress } from '../../constants/companies/CompanyConstants.js';
 
 /** A field with a blank source in `company` is left out: Google drops blocks with unverifiable fields. */
 

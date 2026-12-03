@@ -5,7 +5,7 @@ import CallToAction from '../../components/sections/CallToAction';
 import FormField from '../../components/forms/FormField';
 import PartCard from '../../components/sections/PartCard';
 import NotFoundView from '../errors/NotFoundView';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 import { categoryBySlug } from '../../constants/parts/PartCategoryConstants';
 import { partBySlug, parts } from '../../constants/parts/PartConstants';
 import { useQuote } from '../../context/quotes/QuoteContext';

@@ -1,5 +1,5 @@
 import PageHeader from '../../components/sections/PageHeader';
-import { company, phoneHref } from '../../constants/company/CompanyConstants';
+import { company, phoneHref } from '../../constants/companies/CompanyConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 
 /** Covers the website only; signed service agreements are separate and unchanged by it. */

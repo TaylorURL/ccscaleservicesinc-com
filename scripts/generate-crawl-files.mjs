@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const { company, addressLine } = await import(
-  pathToFileURL(resolve(root, 'src/constants/company/CompanyConstants.js'))
+  pathToFileURL(resolve(root, 'src/constants/companies/CompanyConstants.js'))
 );
 const { partCategories } = await import(
   pathToFileURL(resolve(root, 'src/constants/parts/PartCategoryConstants.js'))

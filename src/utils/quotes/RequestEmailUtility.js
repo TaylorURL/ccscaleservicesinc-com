@@ -1,4 +1,4 @@
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 
 /**
  * Requests go out as email, so there is no server. The plain text is built

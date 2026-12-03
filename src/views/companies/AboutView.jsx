@@ -1,7 +1,7 @@
 /** Each block is skipped while its source in `company` is empty. */
 import CallToAction from '../../components/sections/CallToAction';
 import PageHeader from '../../components/sections/PageHeader';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { localBusinessSchema } from '../../utils/seo/StructuredDataUtility';
 
