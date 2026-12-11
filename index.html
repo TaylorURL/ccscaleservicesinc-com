@@ -290,6 +290,7 @@
               ' more time' +
               (retriesSeen === 1 ? '' : 's') +
               ', same result)';
+          if (afterReload) line += ' (failed again after a reload)';
           return line;
         }
         function flushHeldAssets() {
@@ -298,6 +299,22 @@
         }
         window.addEventListener('ciss:build-refresh', function () {
           heldAssets.length = 0;
+        });
+        // The entry guard below reloads once when the entry never boots. A reload that
+        // boots the page has recovered, so its failure is only reported if it repeats.
+        var CARRY = 'ciss.entry-report.v1';
+        var afterReload = false;
+        try {
+          afterReload = sessionStorage.getItem(CARRY) === '1';
+          sessionStorage.removeItem(CARRY);
+        } catch (ignored) {}
+        window.addEventListener('ciss:entry-reload', function () {
+          try {
+            sessionStorage.setItem(CARRY, '1');
+            heldAssets.length = 0;
+          } catch (ignored) {
+            flushHeldAssets();
+          }
         });
         // Leaving for any other reason ends the wait, so a page closed on a
         // real failure still reports it.
@@ -400,7 +417,8 @@
       })();
     </script>
     <!-- Recovers when the entry bundle never arrives (ChunkRecoveryService lives inside it):
-         retries twice under a new query, then reloads once per tab. A bundle that won't parse stops it. -->
+         retries twice under a new query, then reloads once per tab. A failed dependency goes
+         straight to the reload. A bundle that won't parse stops it. -->
     <script>
       (function () {
         var MARK = 'ciss.entry-refresh.v1';
@@ -411,6 +429,9 @@
         var arrived = false;
         var attempts = 0;
         var answering = false;
+        // The browser keeps a failed module for the life of the page, so a retried entry
+        // imports the same failure; only a reload fetches the dependency again.
+        var dependencyFailed = false;
         var unparsable = false;
         var told = false;
 
@@ -462,6 +483,8 @@
             return;
           }
           spend();
+          // Tells the reporter above to hold its report unless the reload fails too.
+          window.dispatchEvent(new Event('ciss:entry-reload'));
           window.location.reload();
         }
 
@@ -537,7 +560,7 @@
         function answer() {
           if (arrived || unparsable) return;
           var src = entrySrc();
-          if (!src || attempts >= RETRY_LIMIT) {
+          if (!src || attempts >= RETRY_LIMIT || dependencyFailed) {
             reload();
             return;
           }
@@ -569,6 +592,13 @@
                     'The site needs a newer browser to run. Everything on this page still reads, and the contact details on it still reach us.'
                   );
               }
+              return;
+            }
+            if (
+              target.tagName.toLowerCase() === 'link' &&
+              (target.rel || '').toLowerCase() === 'modulepreload'
+            ) {
+              dependencyFailed = true;
               return;
             }
             if (target.tagName.toLowerCase() !== 'script') return;
