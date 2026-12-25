@@ -5,7 +5,7 @@
 
 const RELOAD_MARK = 'ciss.build-refresh.v1';
 
-/* Named in index.html, where the reporter listens for it. */
+/* Named in ErrorReportService.js, where the reporter listens for it. */
 const REFRESH_EVENT = 'ciss:build-refresh';
 
 /* An unreadable store counts as spent, so a truly missing chunk can't loop. */

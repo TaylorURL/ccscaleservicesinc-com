@@ -1,20 +1,23 @@
-// The reporter is inline in index.html, so these tests read the function out of the page.
+// The reporter runs inline in index.html and exports nothing, so these tests read its source file.
 // Injected user-script errors must be dropped and real site errors still reported.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+const source = readFileSync(
+  new URL('../services/errors/ErrorReportService.js', import.meta.url),
+  'utf8'
+);
 
 function loadBrowserOnly() {
-  const start = html.indexOf('function browserOnly(');
-  if (start === -1) throw new Error('browserOnly is no longer in index.html');
+  const start = source.indexOf('function browserOnly(');
+  if (start === -1) throw new Error('browserOnly is no longer in ErrorReportService.js');
   let depth = 0;
   let end = -1;
-  for (let i = html.indexOf('{', start); i < html.length; i += 1) {
-    if (html[i] === '{') depth += 1;
-    else if (html[i] === '}') {
+  for (let i = source.indexOf('{', start); i < source.length; i += 1) {
+    if (source[i] === '{') depth += 1;
+    else if (source[i] === '}') {
       depth -= 1;
       if (depth === 0) {
         end = i + 1;
@@ -22,8 +25,8 @@ function loadBrowserOnly() {
       }
     }
   }
-  if (end === -1) throw new Error('browserOnly is not a closed function in index.html');
-  return new Function(`${html.slice(start, end)}; return browserOnly`)();
+  if (end === -1) throw new Error('browserOnly is not a closed function in ErrorReportService.js');
+  return new Function(`${source.slice(start, end)}; return browserOnly`)();
 }
 
 const browserOnly = loadBrowserOnly();
@@ -31,7 +34,7 @@ const browserOnly = loadBrowserOnly();
 // Console reports carry no stack, so the call site must pass the message too.
 test('the reporter reads both the stack and the message', () => {
   assert.ok(
-    html.includes('if (browserOnly(stack) || browserOnly(message)) return;'),
+    source.includes('if (browserOnly(stack) || browserOnly(message)) return;'),
     'report() must run the filter over the message as well as the stack'
   );
 });

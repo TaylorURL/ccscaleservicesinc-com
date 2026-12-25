@@ -4,7 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import './styles/index.css';
 
-/* Runs first: the entry guard in index.html waits for this to decide whether to reload. */
+/* Runs first: the entry guard in EntryRecoveryService.js waits for this to decide whether to reload. */
 if (typeof window !== 'undefined' && typeof window.__cissEntryArrived === 'function') {
   window.__cissEntryArrived();
 }
