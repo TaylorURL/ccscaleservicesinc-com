@@ -16,7 +16,7 @@ import { buildServiceRequest } from '../../utils/quotes/RequestEmailUtility';
 import { useSentRequest } from '../../hooks/quotes/useSentRequest';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { localBusinessSchema } from '../../utils/seo/StructuredDataUtility';
-import { iconSize } from '../../utils/icons/IconSizeUtility';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 export const metadata = {
   title: 'Contact Us for Scale Service or a Parts Quote',

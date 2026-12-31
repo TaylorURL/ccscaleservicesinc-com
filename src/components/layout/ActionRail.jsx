@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Phone, Wrench } from 'lucide-react';
 import { company, phoneHref } from '../../constants/companies/CompanyConstants';
-import { iconSize } from '../../utils/icons/IconSizeUtility';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 /**
  * Call and quote buttons pinned to the bottom below desktop. The page reserves

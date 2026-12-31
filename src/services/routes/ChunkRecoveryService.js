@@ -17,11 +17,13 @@ function reloadSpent() {
   }
 }
 
+/* False when the mark didn't stick: reloading without it would never stop. */
 function spendReload() {
   try {
     sessionStorage.setItem(RELOAD_MARK, '1');
+    return sessionStorage.getItem(RELOAD_MARK) === '1';
   } catch {
-    // Storage is blocked: nothing to spend.
+    return false;
   }
 }
 
@@ -48,8 +50,7 @@ export function withBuildRefresh(loader) {
         return module;
       },
       (error) => {
-        if (typeof window === 'undefined' || reloadSpent()) throw error;
-        spendReload();
+        if (typeof window === 'undefined' || reloadSpent() || !spendReload()) throw error;
         window.dispatchEvent(new Event(REFRESH_EVENT));
         window.location.reload();
         /* Never settles: the page is already reloading. */

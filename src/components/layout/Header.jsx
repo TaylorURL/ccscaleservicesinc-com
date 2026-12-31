@@ -15,7 +15,7 @@ import { services } from '../../constants/services/ServiceConstants';
 import { partCategories } from '../../constants/parts/PartCategoryConstants';
 import { useQuote } from '../../hooks/quotes/useQuote';
 import Wordmark from './Wordmark';
-import { iconSize } from '../../utils/icons/IconSizeUtility';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 const primary = [
   { key: 'services', label: 'Services' },

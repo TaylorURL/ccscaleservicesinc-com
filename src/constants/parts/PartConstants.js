@@ -206,15 +206,3 @@ export const parts = [
 ];
 
 export const partBySlug = Object.fromEntries(parts.map((part) => [part.slug, part]));
-
-/** Matches the name, summary and the phrases customers search for. */
-export function searchParts(query) {
-  const term = query.trim().toLowerCase();
-  if (!term) return parts;
-  return parts.filter((part) =>
-    [part.name, part.summary, part.description, ...part.keywords]
-      .join(' ')
-      .toLowerCase()
-      .includes(term)
-  );
-}

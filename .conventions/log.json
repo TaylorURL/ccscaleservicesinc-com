@@ -1,0 +1,120 @@
+{
+  "ran": "2026-12-31",
+  "rules": {
+    "folders": 1,
+    "names": 1,
+    "migrations": 1,
+    "shared-state": 1,
+    "tests": 1,
+    "comments": 1,
+    "md-files": 2,
+    "what-stays-as-it-is": 1
+  },
+  "files": {
+    ".agents/Project.md": "90da82cdfec5 md-files:a0669398bc70",
+    "README.md": "985c8d5571b0",
+    "eslint.config.js": "9d1ebb4e266a",
+    "middleware.js": "e2be8ba55dd3",
+    "postcss.config.js": "190c877db466",
+    "scripts/CrawlFileService.mjs": "a8890e4d0c8b shared-state:aad53f71d0a7",
+    "scripts/FirstScreenService.mjs": "250f54c7160e shared-state:f59b4909a32d",
+    "src/App.jsx": "3fbc751a50ba",
+    "src/components/effects/ClickSpark.jsx": "1ef32f599f8a",
+    "src/components/forms/ContactFields.jsx": "6cdb85714f53",
+    "src/components/forms/FormErrorSummary.jsx": "e4eeced8f6d7",
+    "src/components/forms/FormField.jsx": "1dfc9ab80477",
+    "src/components/layout/ActionRail.jsx": "8c47894ba98b",
+    "src/components/layout/Footer.jsx": "e6567c2e2d4b",
+    "src/components/layout/Header.jsx": "81aaa58a1573",
+    "src/components/layout/Layout.jsx": "7809f8112b8f",
+    "src/components/layout/ThemeToggle.jsx": "f7eb1c5cf4a6",
+    "src/components/layout/Wordmark.jsx": "a5479d2a8040",
+    "src/components/routes/RouteFallback.jsx": "b8345feb915f",
+    "src/components/routes/ScrollToTop.jsx": "364ae1401eb5",
+    "src/components/sections/CallToAction.jsx": "109a787ceffe",
+    "src/components/sections/PageHeader.jsx": "583ab52023fd",
+    "src/components/sections/PartCard.jsx": "f066b9fc2391",
+    "src/constants/companies/CompanyConstants.js": "8cedc6b0e589",
+    "src/constants/companies/FAQConstants.js": "2bac859bb714",
+    "src/constants/icons/IconSizeConstants.js": "7feb46cc27b7",
+    "src/constants/parts/PartCategoryConstants.js": "9e5b1237335a",
+    "src/constants/parts/PartConstants.js": "55e9ef7bd2ae",
+    "src/constants/services/ServiceConstants.js": "61492ffd1dc2",
+    "src/context/quotes/QuoteContext.jsx": "99d8d0890054",
+    "src/hooks/forms/useContactForm.js": "0d0ac975ecea",
+    "src/hooks/quotes/useQuote.js": "db3362c4a8b7",
+    "src/hooks/quotes/useSentRequest.js": "a6a55ff1498f",
+    "src/hooks/seo/useSEO.js": "f06eb8ca7777",
+    "src/hooks/themes/useTheme.js": "05a57ebfdc52",
+    "src/main.jsx": "951c75b272a4",
+    "src/services/errors/ErrorReportService.js": "4b63662a6b87",
+    "src/services/errors/__tests__/ErrorReportService.test.js": "163d6f0208cc tests:40b50b44a29f",
+    "src/services/routes/ChunkRecoveryService.js": "68c82ecc5e76",
+    "src/services/routes/EntryRecoveryService.js": "9863f1e23362",
+    "src/utils/dates/LocalTimeUtility.js": "23c779f6efc8",
+    "src/utils/parts/PartSearchUtility.js": "8b9f4406916f",
+    "src/utils/quotes/QuoteListUtility.js": "dd5fef80676a",
+    "src/utils/quotes/RequestEmailUtility.js": "6b7c2897bc9d",
+    "src/utils/seo/DescriptionUtility.js": "7cd8daa97b9b",
+    "src/utils/seo/StructuredDataUtility.js": "973a4fb3dabc",
+    "src/views/companies/AboutView.jsx": "1d0355f50093",
+    "src/views/companies/ContactView.jsx": "dd9819a9402b",
+    "src/views/errors/NotFoundView.jsx": "041b7d76b8ca",
+    "src/views/home/HomeView.jsx": "2e94f39c891d",
+    "src/views/legal/PrivacyView.jsx": "620d8b12532d",
+    "src/views/legal/TermsView.jsx": "f11bb82feeef",
+    "src/views/parts/PartDetailView.jsx": "42b3996be9d7",
+    "src/views/parts/PartsView.jsx": "a271f767a4c4",
+    "src/views/quotes/QuoteRequestView.jsx": "dc0a9dc903b3",
+    "src/views/services/ServicesView.jsx": "dced36502ecd",
+    "tailwind.config.js": "6c04d5169924",
+    "vite.config.js": "9c110f36ea8e"
+  },
+  "states": {
+    "quote list in localStorage (ciss.quote.v1)": {
+      "writers": "src/context/quotes/QuoteContext.jsx",
+      "guard": "every change reads the stored list, applies itself and writes with no await between; after a refused write the tab keeps its part on screen, joins it with what other tabs store and tries again on their next write or its own next change. Limits: a refused part is lost if its tab closes or reloads before a write goes through, and where both tabs changed one row meanwhile the refused tab's row wins, src/context/quotes/QuoteContext.jsx:48",
+      "verdict": "guarded"
+    },
+    "theme choice in localStorage (ciss.theme.v1)": {
+      "writers": "src/hooks/themes/useTheme.js",
+      "guard": "none needed: the last pick wins and nothing is lost, src/hooks/themes/useTheme.js:53",
+      "verdict": "harmless"
+    },
+    "chunk reload mark in sessionStorage (ciss.build-refresh.v1)": {
+      "writers": "src/services/routes/ChunkRecoveryService.js",
+      "guard": "the mark is written and read back, and the page reloads only when it is there, src/services/routes/ChunkRecoveryService.js:53",
+      "verdict": "guarded"
+    },
+    "entry reload mark in sessionStorage (ciss.entry-refresh.v1)": {
+      "writers": "src/services/routes/EntryRecoveryService.js",
+      "guard": "the mark is written and read back, and without it the stalled notice shows and nothing reloads, src/services/routes/EntryRecoveryService.js:66",
+      "verdict": "guarded"
+    },
+    "entry report mark in sessionStorage (ciss.entry-report.v1)": {
+      "writers": "src/services/errors/ErrorReportService.js",
+      "guard": "none needed, src/services/errors/ErrorReportService.js:205",
+      "verdict": "one writer"
+    },
+    "console flag in localStorage (reporter-console)": {
+      "writers": "src/services/errors/ErrorReportService.js",
+      "guard": "none needed: the last address opened wins, a maintainer's switch only, src/services/errors/ErrorReportService.js:15",
+      "verdict": "harmless"
+    },
+    "pause answer held by the middleware": {
+      "writers": "middleware.js",
+      "guard": "none needed: each answer is whole and is asked again after 60 seconds, middleware.js:33",
+      "verdict": "harmless"
+    },
+    "files the build writes (index.html, sitemap.xml, robots.txt, llms.txt, dist/index.html)": {
+      "writers": "scripts/CrawlFileService.mjs, scripts/FirstScreenService.mjs",
+      "guard": "none needed: prebuild, build and the inline step run in order, each deploy has its own checkout, and every output is rebuilt from constants, package.json:10",
+      "verdict": "one writer"
+    }
+  },
+  "kept": {
+    "api": "166d94f6047e"
+  },
+  "misses": [],
+  "seal": "5cd805303366"
+}

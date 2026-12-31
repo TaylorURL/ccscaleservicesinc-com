@@ -5,6 +5,6 @@
   "names": ["Trenton", "Trent", "Taylor"],
   "keep": ["api"],
   "keepWhy": {
-    "api": "Vercel serves each file under api/ at the URL its path spells. So api/version.js is the public URL /api/version, and moving it would change that URL. No caller was found in this repo or in the other repos checked out on this Mac. It stays only because it is a public URL."
+    "api": "Vercel only builds serverless functions from the api/ folder at the repo top and serves each file at the URL its path spells, so api/version.js is the public URL /api/version and moving it would change that URL."
   }
 }

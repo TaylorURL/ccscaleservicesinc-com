@@ -8,7 +8,7 @@ import {
   phoneHref,
 } from '../../constants/companies/CompanyConstants';
 import Wordmark from './Wordmark';
-import { iconSize } from '../../utils/icons/IconSizeUtility';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 import { currentYear } from '../../utils/dates/LocalTimeUtility';
 
 const socialLinks = [

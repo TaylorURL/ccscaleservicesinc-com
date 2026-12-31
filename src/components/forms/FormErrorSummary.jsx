@@ -1,5 +1,5 @@
 import { AlertCircle } from 'lucide-react';
-import { iconSize } from '../../utils/icons/IconSizeUtility';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 /** Lists and links each error at the top once there are two or more; renders nothing for one. */
 export default function FormErrorSummary({ errors, labels }) {

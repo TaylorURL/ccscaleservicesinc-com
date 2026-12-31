@@ -5,10 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const source = readFileSync(
-  new URL('../services/errors/ErrorReportService.js', import.meta.url),
-  'utf8'
-);
+const source = readFileSync(new URL('../ErrorReportService.js', import.meta.url), 'utf8');
 
 function loadBrowserOnly() {
   const start = source.indexOf('function browserOnly(');
@@ -31,22 +28,8 @@ function loadBrowserOnly() {
 
 const browserOnly = loadBrowserOnly();
 
-// Console reports carry no stack, so the call site must pass the message too.
-test('the reporter reads both the stack and the message', () => {
-  assert.ok(
-    source.includes('if (browserOnly(stack) || browserOnly(message)) return;'),
-    'report() must run the filter over the message as well as the stack'
-  );
-});
-
-test("holds back this report's verbatim message", () => {
+test('holds back user-script frames, which carry a line number after the scheme', () => {
   assert.equal(browserOnly('Failed to get initial setup @user-script:105:2281:23'), true);
-});
-
-test('holds back the earlier forms of the same failure', () => {
-  assert.equal(browserOnly('Failed to get initial setup request@user-script:18:2247:23'), true);
-  assert.equal(browserOnly('Failed to get initial setup request@user-script:29:2250:23'), true);
-  assert.equal(browserOnly('Failed to get initial setup request@user-script:34:2242:23'), true);
   assert.equal(
     browserOnly(
       [

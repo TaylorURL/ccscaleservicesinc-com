@@ -7,7 +7,7 @@ import { partCategories } from '../../constants/parts/PartCategoryConstants';
 import { services } from '../../constants/services/ServiceConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { faqSchema, localBusinessSchema } from '../../utils/seo/StructuredDataUtility';
-import { iconSize } from '../../utils/icons/IconSizeUtility';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 export const metadata = {
   title: 'Scale Calibration, Repair, and Parts in Huffman, Texas',
