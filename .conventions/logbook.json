@@ -1,0 +1,30 @@
+{
+  "runs": [
+    {
+      "ran": "2026-12-31",
+      "read": 55,
+      "skipped": 0,
+      "spotted": 0,
+      "left": 0
+    }
+  ],
+  "decisions": {
+    "src/utils/quotes/QuoteListUtility.js": "the list arithmetic left the context, because it only takes lists and returns one.",
+    "review 6": "accepted; the comment says the build finds the two lists by their ids, and names no script.",
+    "review 5": "accepted; the comment names the context and its provider only.",
+    "review 4": "accepted; a refused part is joined with the other tab's stored list and written again, and the limits left are in shared-state.md.",
+    "review 3": "accepted; both reload marks are read back, and with no mark the entry shows its stalled notice and a chunk throws its import error, as both already do once their one reload is spent.",
+    "review 2": "accepted; quantities are added as numbers, in the row, the restored list and the header count.",
+    "review 1": "accepted; Undo Clear shows whenever a cleared list is held, and removing a part or undoing drops it.",
+    "step 3 loop": "the rounds ran directly against its end conditions, with no Ralph loop, as this run was arranged.",
+    "README.md": "no logo, because the repo belongs to an organization and is not a personal one.",
+    "src/context/quotes/QuoteContext.jsx": "the read, change and write run in one synchronous step with no cross-tab lock, because one visitor cannot act in two tabs in the same instant.",
+    "src/services/errors/__tests__/ErrorReportService.test.js": "the case matching a line of source text went, because it asserted how the filter is written and not what it does.",
+    "src/hooks/forms/useContactForm.js": "focusField stays beside the hook, since it only acts on the field that the hook's validate names.",
+    "src/constants/icons/IconSizeConstants.js": "fixed values with no function in it, so Constants and not Utility.",
+    "src/components/routes": "holds the route placeholder and scroll handling that were in app/, a name that says nothing about its contents; the click effect went to effects/.",
+    "src/components/layout": "keeps its folder name, the one word most of the organization's sites use for the page frame.",
+    "middleware.js": "stays at the repo top under its name, because Vercel only runs a file called middleware there."
+  },
+  "misses": []
+}

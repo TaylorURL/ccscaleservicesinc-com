@@ -7,8 +7,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/generate-crawl-files.mjs",
-    "build": "vite build && node scripts/first-screen.mjs",
+    "prebuild": "node scripts/CrawlFileService.mjs",
+    "build": "vite build && node scripts/FirstScreenService.mjs",
     "preview": "vite preview",
     "test": "node --test \"src/**/__tests__/*.test.js\"",
     "lint": "eslint .",

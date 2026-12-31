@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
  * button animations stay untouched. Fires on pointerdown so it doesn't wait for release.
  */
 
-// In CSS pixels.
+// Lengths in CSS pixels, DURATION in milliseconds.
 const SPARK_COUNT = 8;
 const SPARK_RADIUS = 20;
 const SPARK_LENGTH = 10;

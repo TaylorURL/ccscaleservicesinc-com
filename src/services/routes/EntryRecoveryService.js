@@ -26,11 +26,13 @@
       return true;
     }
   }
+  // False when the mark didn't stick: reloading without it would never stop.
   function spend() {
     try {
       sessionStorage.setItem(MARK, '1');
+      return sessionStorage.getItem(MARK) === '1';
     } catch (ignored) {
-      // Storage is blocked: nothing to spend.
+      return false;
     }
   }
   function release() {
@@ -61,12 +63,11 @@
 
   function reload() {
     if (unparsable) return;
-    if (spent()) {
-      // Spent by this tab's one reload, or by a session store that can't be read.
+    if (spent() || !spend()) {
+      // Spent by this tab's one reload, or the session store can't hold the mark.
       tellReaderStalled();
       return;
     }
-    spend();
     // Tells the reporter above to hold its report unless the reload fails too.
     window.dispatchEvent(new Event('ciss:entry-reload'));
     window.location.reload();

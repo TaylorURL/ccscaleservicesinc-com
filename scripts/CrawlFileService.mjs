@@ -99,7 +99,6 @@ const llms = [
   '',
 ].join('\n');
 
-/** Rewrites everything inside the script tag with this id in index.html. */
 const indexPath = resolve(root, 'index.html');
 const indexHtml = await readFile(indexPath, 'utf8');
 const block = JSON.stringify(localBusinessSchema(), null, 2).replace(/^/gm, '      ');

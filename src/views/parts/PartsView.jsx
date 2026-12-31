@@ -6,9 +6,10 @@ import PageHeader from '../../components/sections/PageHeader';
 import PartCard from '../../components/sections/PartCard';
 import { company } from '../../constants/companies/CompanyConstants';
 import { categoryBySlug, partCategories } from '../../constants/parts/PartCategoryConstants';
-import { searchParts } from '../../constants/parts/PartConstants';
-import { fitDescription, useSEO } from '../../hooks/seo/useSEO';
-import { iconSize } from '../../utils/icons/IconSizeUtility';
+import { useSEO } from '../../hooks/seo/useSEO';
+import { searchParts } from '../../utils/parts/PartSearchUtility';
+import { fitDescription } from '../../utils/seo/DescriptionUtility';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 /** Filters by query string; the canonical stays on `/parts`. */
 export const metadata = (category) => ({

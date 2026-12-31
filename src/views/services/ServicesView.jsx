@@ -5,7 +5,7 @@ import PageHeader from '../../components/sections/PageHeader';
 import { services } from '../../constants/services/ServiceConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { serviceSchema } from '../../utils/seo/StructuredDataUtility';
-import { iconSize } from '../../utils/icons/IconSizeUtility';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 export const metadata = {
   title: 'Scale Services: Calibration, Repair, and Maintenance',

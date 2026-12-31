@@ -26,7 +26,7 @@ export default defineConfig([
     },
   },
   {
-    // A Context file holds the context, its reader hook and its provider together;
+    // A Context file holds the context and its provider together;
     // editing one reloads the page in dev instead of hot-swapping.
     files: ['src/context/**/*.jsx'],
     rules: {

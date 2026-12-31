@@ -1,5 +1,5 @@
 import { AlertCircle, ChevronDown } from 'lucide-react';
-import { iconSize } from '../../utils/icons/IconSizeUtility';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 /**
  * Guidance goes in the hint, not a placeholder, which vanishes once typing
