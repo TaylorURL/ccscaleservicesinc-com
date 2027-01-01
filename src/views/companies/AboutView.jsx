@@ -20,7 +20,7 @@ export default function AboutView() {
     <>
       <PageHeader
         eyebrow="About"
-        title="The instrument everyone stops looking at"
+        title="A family-owned scale company in Huffman, Texas"
         intro="Once a scale is bolted down it gets treated as part of the building. Your invoices, your batch weights, and your shipping documents all depend on what it reads, and it drifts."
       />
 

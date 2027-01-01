@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom';
 import { useSEO } from '../../hooks/seo/useSEO';
 
 /**
- * The host answers every path with a 200, so noindex keeps these pages out of
- * search. No canonical: the route answers at every unknown address.
+ * The build also writes this as 404.html, which the host sends with a 404 status.
+ * No canonical: the route answers at every unknown address.
  */
 export const metadata = {
   title: 'Page Not Found: The Link May Be Old',

@@ -35,7 +35,7 @@ const serviceLinks = serviceMenu.map((service) => ({
   label: service.name,
 }));
 const partLinks = partCategories.map((category) => ({
-  to: `/parts#${category.slug}`,
+  to: `/parts?category=${category.slug}`,
   label: category.name,
 }));
 
@@ -371,7 +371,7 @@ function PartsPanel({ onNavigate, count }) {
     <div className="grid gap-6 p-5 md:grid-cols-[1.35fr_1fr]">
       <PanelRows
         items={partCategories.map((category) => ({
-          to: `/parts#${category.slug}`,
+          to: `/parts?category=${category.slug}`,
           label: category.name,
           blurb: category.blurb,
         }))}

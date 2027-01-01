@@ -79,7 +79,7 @@
     return typeof probe === 'function' ? probe() : false;
   }
 
-  // A banner, not a cover: the links and phone number in the shell below still work.
+  // A banner, not a cover: the links and phone number in the built page below still work.
   function tellReader(title, message, actionLabel) {
     if (told) return;
     told = true;
