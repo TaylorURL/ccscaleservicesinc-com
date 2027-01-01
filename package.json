@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "vite",
     "prebuild": "node scripts/CrawlFileService.mjs",
-    "build": "vite build && node scripts/FirstScreenService.mjs",
+    "build": "vite build && node scripts/FirstScreenService.mjs && node scripts/PageFileService.mjs",
     "preview": "vite preview",
     "test": "node --test \"src/**/__tests__/*.test.js\"",
     "lint": "eslint .",

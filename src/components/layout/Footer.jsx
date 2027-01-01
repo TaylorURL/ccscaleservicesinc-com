@@ -105,6 +105,16 @@ export default function Footer({ children }) {
             &copy; {year} {company.legalName}
           </p>
           <div className="flex flex-wrap items-center gap-5">
+            {/* The header opens Services and Parts as menus, so these are their plain links. */}
+            <Link to="/services" className="transition-colors duration-fast hover:text-ink-inverse">
+              Services
+            </Link>
+            <Link to="/parts" className="transition-colors duration-fast hover:text-ink-inverse">
+              Parts
+            </Link>
+            <Link to="/about" className="transition-colors duration-fast hover:text-ink-inverse">
+              About
+            </Link>
             <Link to="/contact" className="transition-colors duration-fast hover:text-ink-inverse">
               Contact
             </Link>

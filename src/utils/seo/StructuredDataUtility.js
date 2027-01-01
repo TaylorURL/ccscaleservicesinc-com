@@ -11,6 +11,8 @@ export function localBusinessSchema() {
     name: company.legalName,
     url: company.url,
     description: `${company.tagline} for industrial and commercial weighing equipment.`,
+    logo: `${company.url}/brand/logo-297.webp`,
+    image: `${company.url}/brand/og.png`,
     email: company.email.sales,
   };
 
@@ -62,26 +64,29 @@ export function serviceSchema(service) {
   };
 }
 
-/** No price: claiming one the site doesn't publish gets the listing rejected. */
+/** Gives search engines the site's name. */
+export function websiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${company.url}/#website`,
+    name: company.name,
+    alternateName: company.legalName,
+    url: `${company.url}/`,
+    publisher: { '@id': `${company.url}/#business` },
+  };
+}
+
+/** A page about a part, not a Product: Google rejects a Product with no price, review or rating. */
 export function partSchema(part) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Product',
+    '@type': 'ItemPage',
     name: part.name,
     description: part.summary,
-    category: part.category,
     url: `${company.url}/parts/${part.slug}`,
-    brand: { '@type': 'Brand', name: company.legalName },
-    offers: {
-      '@type': 'Offer',
-      availability: 'https://schema.org/InStock',
-      availableAtOrFrom: { '@id': `${company.url}/#business` },
-      url: `${company.url}/parts/${part.slug}`,
-      priceSpecification: {
-        '@type': 'PriceSpecification',
-        valueAddedTaxIncluded: false,
-      },
-    },
+    isPartOf: { '@id': `${company.url}/#website` },
+    publisher: { '@id': `${company.url}/#business` },
   };
 }
 

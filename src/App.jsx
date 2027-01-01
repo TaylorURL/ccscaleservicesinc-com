@@ -1,28 +1,13 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import ClickSpark from './components/effects/ClickSpark';
 import Layout from './components/layout/Layout';
 import RouteFallback from './components/routes/RouteFallback';
 import ScrollToTop from './components/routes/ScrollToTop';
 import { QuoteProvider } from './context/quotes/QuoteContext';
-import HomeView from './views/home/HomeView';
-import { withBuildRefresh } from './services/routes/ChunkRecoveryService';
+import { routes } from './services/routes/RouteViewService';
 
-/**
- * Every route but home is its own chunk. Home loads eagerly because a fallback
- * on first render would shift the layout of the page most visitors land on.
- */
-const ServicesView = lazy(withBuildRefresh(() => import('./views/services/ServicesView')));
-const PartsView = lazy(withBuildRefresh(() => import('./views/parts/PartsView')));
-const PartDetailView = lazy(withBuildRefresh(() => import('./views/parts/PartDetailView')));
-const QuoteRequestView = lazy(withBuildRefresh(() => import('./views/quotes/QuoteRequestView')));
-const AboutView = lazy(withBuildRefresh(() => import('./views/companies/AboutView')));
-const ContactView = lazy(withBuildRefresh(() => import('./views/companies/ContactView')));
-const PrivacyView = lazy(withBuildRefresh(() => import('./views/legal/PrivacyView')));
-const TermsView = lazy(withBuildRefresh(() => import('./views/legal/TermsView')));
-const NotFoundView = lazy(withBuildRefresh(() => import('./views/errors/NotFoundView')));
-
-/** On the first commit the shell in index.html is already on screen, so no fade. */
+/** On the first commit the built page is already on screen, so no fade. */
 let committed = false;
 
 /**
@@ -51,16 +36,9 @@ export default function App() {
           {/* Keyed on the path so the page that replaces the placeholder fades in. */}
           <RouteEntrance key={pathname}>
             <Routes>
-              <Route path="/" element={<HomeView />} />
-              <Route path="/services" element={<ServicesView />} />
-              <Route path="/parts" element={<PartsView />} />
-              <Route path="/parts/:slug" element={<PartDetailView />} />
-              <Route path="/quote" element={<QuoteRequestView />} />
-              <Route path="/about" element={<AboutView />} />
-              <Route path="/contact" element={<ContactView />} />
-              <Route path="/privacy" element={<PrivacyView />} />
-              <Route path="/terms" element={<TermsView />} />
-              <Route path="*" element={<NotFoundView />} />
+              {routes.map((route) => (
+                <Route key={route.path} path={route.path} element={<route.View />} />
+              ))}
             </Routes>
           </RouteEntrance>
         </Suspense>

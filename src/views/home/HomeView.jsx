@@ -6,7 +6,11 @@ import { faqs } from '../../constants/companies/FAQConstants';
 import { partCategories } from '../../constants/parts/PartCategoryConstants';
 import { services } from '../../constants/services/ServiceConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
-import { faqSchema, localBusinessSchema } from '../../utils/seo/StructuredDataUtility';
+import {
+  faqSchema,
+  localBusinessSchema,
+  websiteSchema,
+} from '../../utils/seo/StructuredDataUtility';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 export const metadata = {
@@ -22,17 +26,16 @@ const serviceSpan = (index) =>
   services.length % 3 === 2 && index >= services.length - 2 ? 'lg:col-span-3' : 'lg:col-span-2';
 
 export default function HomeView() {
-  useSEO(metadata, [localBusinessSchema(), faqSchema(faqs)]);
+  useSEO(metadata, [localBusinessSchema(), websiteSchema(), faqSchema(faqs)]);
 
   return (
     <>
       <section className="relative overflow-hidden bg-surface-inverse">
-        {/* Largest element on the first screen, so it loads at high priority. */}
+        {/* Largest element on the first screen; high priority also makes the build preload it. */}
         <img
           src="/photos/weighbridge-service-1280.webp"
           srcSet="/photos/weighbridge-service-480.webp 480w, /photos/weighbridge-service-640.webp 640w, /photos/weighbridge-service-960.webp 960w, /photos/weighbridge-service-1280.webp 1280w, /photos/weighbridge-service-1440.webp 1440w, /photos/weighbridge-service-1600.webp 1600w"
           // 75vw on phones on purpose: under the scrim the 640 cut looks the same as the 960.
-          // Must match the preload in index.html.
           sizes="(max-width: 768px) 75vw, 100vw"
           alt="A technician in a safety vest steering a test-weight cart across a truck scale at an aggregate yard"
           width="1600"
@@ -47,7 +50,7 @@ export default function HomeView() {
               {/* The shared eyebrow color is too dark on the photo; use the lighter step. */}
               <p className="eyebrow text-accent-inverse">Industrial and commercial weighing</p>
               <h1 className="max-w-4xl text-4xl leading-tight text-ink-inverse sm:text-5xl lg:text-6xl">
-                Scales that read right, and parts that fit.
+                Industrial scale calibration, repair, and parts
               </h1>
             </div>
             <p className="max-w-prose text-lg leading-relaxed text-ink-inverse-muted">
