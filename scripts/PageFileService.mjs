@@ -71,7 +71,7 @@ try {
 
   const titles = new Set();
   for (const { path } of pages) {
-    const { head, html } = await write(path, path === '/' ? 'index.html' : `${path.slice(1)}.html`);
+    const { head, html } = await write(path, `${path.slice(1)}/index.html`.replace(/^\//, ''));
     const robots = head.metas.find(([, name]) => name === 'robots')[2];
     // The sitemap lists this address, so the page has to be one search engines may keep.
     if (head.canonicalUrl !== `${company.url}${path}` || robots.includes('noindex')) {
